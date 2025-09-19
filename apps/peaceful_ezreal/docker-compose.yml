@@ -1,0 +1,72 @@
+name: peaceful_ezreal
+services:
+    beszel:
+        cpu_shares: 90
+        command: []
+        container_name: beszel
+        deploy:
+            resources:
+                limits:
+                    memory: "16537092096"
+        hostname: beszel
+        image: henrygd/beszel:latest
+        labels:
+            icon: https://icon.casaos.io/main/all/beszel.png
+        network_mode: bridge
+        ports:
+            - target: 8090
+              published: "8090"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /tmp/casaos-compose-app-740425820/beszel_data
+              target: /beszel_data
+            - type: bind
+              source: /tmp/casaos-compose-app-740425820/beszel_socket
+              target: /beszel_socket
+    beszel-agent:
+        cpu_shares: 90
+        command: []
+        container_name: beszel-agent
+        deploy:
+            resources:
+                limits:
+                    memory: "16537092096"
+        environment:
+            HUB_URL: http://localhost:8090
+            KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfcBl9EMFPxnZSQWU5IQ8T0V3tJy0ieDpU6O3bv9dlg
+            LISTEN: /beszel_socket/beszel.sock
+            TOKEN: d37-75b1c670cf-999-ddd7fb5c628
+        hostname: beszel-agent
+        image: henrygd/beszel-agent:latest
+        labels:
+            icon: https://icon.casaos.io/main/all/beszel.png
+        network_mode: host
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /tmp/casaos-compose-app-740425820/beszel_agent_data
+              target: /var/lib/beszel-agent
+            - type: bind
+              source: /tmp/casaos-compose-app-740425820/beszel_socket
+              target: /beszel_socket
+            - type: bind
+              source: /var/run/docker.sock
+              target: /var/run/docker.sock
+networks:
+    default:
+        name: peaceful_ezreal_default
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: https://icon.casaos.io/main/all/beszel.png
+    index: /
+    is_uncontrolled: false
+    port_map: "8090"
+    scheme: http
+    store_app_id: peaceful_ezreal
+    title:
+        custom: ""
+        en_us: beszel

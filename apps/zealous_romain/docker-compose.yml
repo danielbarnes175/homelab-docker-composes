@@ -1,0 +1,48 @@
+name: zealous_romain
+services:
+    vscodium:
+        cap_add:
+            - IPC_LOCK
+        cpu_shares: 90
+        command: []
+        container_name: vscodium
+        deploy:
+            resources:
+                limits:
+                    memory: "16532897792"
+        environment:
+            PGID: "1000"
+            PUID: "1000"
+            TZ: America/Chicago
+        hostname: vscodium
+        image: lscr.io/linuxserver/vscodium:latest
+        network_mode: bridge
+        ports:
+            - target: 3000
+              published: "3000"
+              protocol: tcp
+            - target: 3001
+              published: "3001"
+              protocol: tcp
+        restart: unless-stopped
+        security_opt:
+            - seccomp:unconfined
+        shm_size: "1073741824"
+        volumes:
+            - type: bind
+              source: /DATA/AppData//config
+              target: /config
+networks:
+    default:
+        name: zealous_romain_default
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: ""
+    index: /
+    port_map: 3000
+    scheme: http
+    store_app_id: zealous_romain
+    title:
+        custom: vscodium

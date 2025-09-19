@@ -1,0 +1,35 @@
+name: imaginative_muneo
+services:
+    node:
+        cpu_shares: 90
+        command:
+            - ls
+            - -l
+        container_name: torn-bazaar-watcher
+        deploy:
+            resources:
+                limits:
+                    memory: "16532897792"
+        hostname: torn-bazaar-watcher
+        image: node:latest
+        network_mode: bridge
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /application/torn-scripts
+              target: /usr/src/app
+        working_dir: /usr/src/app
+networks:
+    default:
+        name: imaginative_muneo_default
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: ""
+    index: /
+    port_map: ""
+    scheme: http
+    store_app_id: imaginative_muneo
+    title:
+        custom: torn-bazaar-watcher

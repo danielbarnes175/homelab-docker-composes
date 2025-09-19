@@ -1,0 +1,47 @@
+name: empathetic_thiago
+services:
+    calibre-web-automated:
+        cpu_shares: 90
+        command: []
+        container_name: calibre-web-automated
+        deploy:
+            resources:
+                limits:
+                    memory: "16530800640"
+        environment:
+            PGID: "1000"
+            PUID: "1000"
+            TZ: America/Chicago
+        hostname: calibre-web-automated
+        image: crocodilestick/calibre-web-automated:latest
+        network_mode: bridge
+        ports:
+            - target: 8083
+              published: "8083"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /DATA/AppData/cwa/config
+              target: /config
+            - type: bind
+              source: /DATA/AppData/cwa/ingest
+              target: /cwa-book-ingest
+            - type: bind
+              source: /DATA/AppData/cwa/library
+              target: /calibre-library
+networks:
+    default:
+        name: empathetic_thiago_default
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: ""
+    index: /
+    is_uncontrolled: false
+    port_map: "8083"
+    scheme: http
+    store_app_id: empathetic_thiago
+    title:
+        custom: Calibre Web Automated

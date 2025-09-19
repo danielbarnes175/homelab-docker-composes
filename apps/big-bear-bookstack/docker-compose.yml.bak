@@ -1,0 +1,116 @@
+name: big-bear-bookstack
+services:
+    big-bear-bookstack:
+        cpu_shares: 90
+        command: []
+        container_name: big-bear-bookstack
+        depends_on:
+            big-bear-bookstack-db:
+                condition: service_started
+                required: true
+        deploy:
+            resources:
+                limits:
+                    memory: "16530800640"
+        environment:
+            APP_KEY: base64:3w/hRS2HYVFH5tJqD9AFlyurTh8mBByMKeMRyH9kEEQ=
+            APP_URL: https://wiki.bballdaniel3.com
+            DB_DATABASE: bookstackapp
+            DB_HOST: big-bear-bookstack-db
+            DB_PASSWORD: a3e8949f-484c-4877-afdb-391f892f9bb6
+            DB_USERNAME: bigbear
+        hostname: big-bear-bookstack
+        image: linuxserver/bookstack:24.12.20241223
+        labels:
+            icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
+        networks:
+            big_bear_bookstack_network: null
+        ports:
+            - mode: ingress
+              target: 80
+              published: "8139"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /DATA/AppData/big-bear-bookstack/config
+              target: /config
+              bind:
+                create_host_path: true
+        x-casaos:
+            ports:
+                - container: "80"
+                  description:
+                    en_us: 'Container Port: 80'
+            volumes:
+                - container: /config
+                  description:
+                    en_us: 'Container Path: /config'
+    big-bear-bookstack-db:
+        cpu_shares: 90
+        command: []
+        container_name: big-bear-bookstack-db
+        deploy:
+            resources:
+                limits:
+                    memory: "16530800640"
+        environment:
+            MYSQL_DATABASE: bookstackapp
+            MYSQL_PASSWORD: a3e8949f-484c-4877-afdb-391f892f9bb6
+            MYSQL_ROOT_PASSWORD: 793e92b7-58d2-47b9-aae5-b8c7d58bd699
+            MYSQL_USER: bigbear
+        hostname: big-bear-bookstack-db
+        image: linuxserver/mariadb:10.11.6
+        labels:
+            icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
+        networks:
+            big_bear_bookstack_network: null
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /DATA/AppData/big-bear-bookstack/mysql
+              target: /config
+              bind:
+                create_host_path: true
+        x-casaos:
+            ports:
+                - container: "3306"
+                  description:
+                    en_us: 'Container Port: 3306'
+            volumes:
+                - container: /config
+                  description:
+                    en_us: 'Container Path: /config'
+networks:
+    big_bear_bookstack_network:
+        name: big-bear-bookstack_big_bear_bookstack_network
+        driver: bridge
+    default:
+        name: big-bear-bookstack_default
+x-casaos:
+    architectures:
+        - amd64
+        - arm64
+    author: BigBearTechWorld
+    category: BigBearCasaOS
+    description:
+        en_us: BookStack is a simple, self-hosted, easy-to-use platform for organising and storing information. Default login admin@admin.com password password
+    developer: Dan Brown
+    hostname: ""
+    icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
+    index: /
+    is_uncontrolled: true
+    main: big-bear-bookstack
+    port_map: "8139"
+    scheme: http
+    store_app_id: big-bear-bookstack
+    tagline:
+        en_us: BookStack
+    thumbnail: ""
+    tips:
+        before_install:
+            en_us: |
+                Before you install read this: https://community.bigbeartechworld.com/t/added-bookstack-to-bigbearcasaos/1262#p-2263-documentation-3
+    title:
+        custom: ""
+        en_us: bookstack

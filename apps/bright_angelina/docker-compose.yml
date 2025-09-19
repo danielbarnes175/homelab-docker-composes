@@ -1,0 +1,61 @@
+name: bright_angelina
+services:
+    backrest:
+        cpu_shares: 90
+        command: []
+        container_name: backrest
+        deploy:
+            resources:
+                limits:
+                    memory: "16530800640"
+        environment:
+            BACKREST_CONFIG: /config/config.json
+            BACKREST_DATA: /data
+            TMPDIR: /tmp
+            TZ: America/Chicago
+            XDG_CACHE_HOME: /cache
+        hostname: backrest
+        image: garethgeorge/backrest:latest
+        labels:
+            icon: https://icon.casaos.io/main/all/backrest.png
+        network_mode: bridge
+        ports:
+            - target: 9898
+              published: "9898"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /tmp/casaos-compose-app-1957553377/backrest/data
+              target: /data
+            - type: bind
+              source: /DATA/AppData/backrest/config
+              target: /config
+            - type: bind
+              source: /tmp/casaos-compose-app-1957553377/backrest/cache
+              target: /cache
+            - type: bind
+              source: /tmp/casaos-compose-app-1957553377/backrest/tmp
+              target: /tmp
+            - type: bind
+              source: /media/devmon/4TBDRIVE/data
+              target: /userdata
+            - type: bind
+              source: /DATA/AppData
+              target: /repos
+networks:
+    default:
+        name: bright_angelina_default
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: https://icon.casaos.io/main/all/backrest.png
+    index: /
+    is_uncontrolled: false
+    port_map: "9898"
+    scheme: http
+    store_app_id: bright_angelina
+    title:
+        custom: backrest
+        en_us: backrest

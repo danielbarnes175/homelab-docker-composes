@@ -1,0 +1,36 @@
+name: excellent_felix
+services:
+  node:
+    cpu_shares: 90
+    command:
+      - node /bazaarWatcher.js
+    container_name: torn-bazaar-watcher
+    deploy:
+      resources:
+        limits:
+          memory: 15767M
+    hostname: torn-bazaar-watcher
+    image: node:latest
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: $HOME/applications/torn-scripts/src/scripts/bazaarWatcher.js
+        target: /bazaarWatcher.js
+    working_dir: /usr/src/app
+    ports: []
+    devices: []
+    cap_add: []
+    environment: []
+    network_mode: bridge
+    privileged: false
+x-casaos:
+  author: self
+  category: self
+  hostname: ""
+  icon: ""
+  index: /
+  port_map: ""
+  scheme: http
+  store_app_id: excellent_felix
+  title:
+    custom: torn-bazaar-watcher

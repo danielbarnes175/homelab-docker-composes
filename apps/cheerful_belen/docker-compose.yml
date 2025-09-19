@@ -1,0 +1,56 @@
+name: cheerful_belen
+services:
+    anubis:
+        cpu_shares: 90
+        command: []
+        deploy:
+            resources:
+                limits:
+                    memory: "16537092096"
+        environment:
+            BIND: :1337
+            DIFFICULTY: "4"
+            METRICS_BIND: :9090
+            OG_EXPIRY_TIME: 24h
+            OG_PASSTHROUGH: "true"
+            POLICY_FNAME: /data/cfg/botPolicy.yaml
+            SERVE_ROBOTS_TXT: "true"
+            TARGET: http://192.168.1.116:1234
+        healthcheck:
+            test:
+                - CMD
+                - anubis
+                - --healthcheck
+            timeout: 30s
+            interval: 5s
+            retries: 5
+            start_period: 500ms
+        image: ghcr.io/techarohq/anubis:latest
+        labels:
+            icon: https://github.com/TecharoHQ/anubis/raw/main/web/static/img/happy.webp
+        network_mode: bridge
+        ports:
+            - target: 1337
+              published: "1337"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /DATA/AppData/anubis/cfg/
+              target: /data/cfg
+networks:
+    default:
+        name: cheerful_belen_default
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: https://github.com/TecharoHQ/anubis/raw/main/web/static/img/happy.webp
+    index: /
+    is_uncontrolled: false
+    port_map: "1337"
+    scheme: http
+    store_app_id: cheerful_belen
+    title:
+        custom: ""
+        en_us: anubis

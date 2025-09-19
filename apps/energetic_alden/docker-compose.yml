@@ -1,0 +1,32 @@
+name: energetic_alden
+services:
+    home:
+        cpu_shares: 90
+        command: []
+        container_name: torn-bazaar-watcher
+        deploy:
+            resources:
+                limits:
+                    memory: "16532897792"
+        hostname: torn-bazaar-watcher
+        image: /home/tassadar/applications/torn-scripts/src/scripts/bazaarWatcher.js
+        network_mode: bridge
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /tmp/casaos-compose-app-3823265798/$PWD
+              target: /usr/src/app
+networks:
+    default:
+        name: energetic_alden_default
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: ""
+    index: /
+    port_map: ""
+    scheme: http
+    store_app_id: energetic_alden
+    title:
+        custom: torn-bazaar-watcher

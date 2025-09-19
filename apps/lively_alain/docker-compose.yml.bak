@@ -1,0 +1,38 @@
+name: lively_alain
+services:
+    jellyseerr:
+        cpu_shares: 90
+        command: []
+        container_name: jellyseerr
+        deploy:
+            resources:
+                limits:
+                    memory: "16530800640"
+        environment:
+            LOG_LEVEL: debug
+            TZ: Asia/Tashkent
+        image: fallenbagel/jellyseerr:latest
+        network_mode: bridge
+        ports:
+            - target: 5055
+              published: "5055"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /DATA/AppData//app/config
+              target: /app/config
+networks:
+    default:
+        name: lively_alain_default
+x-casaos:
+    author: self
+    category: self
+    hostname: 192.168.1.116
+    icon: ""
+    index: /
+    port_map: "5055"
+    scheme: http
+    store_app_id: lively_alain
+    title:
+        custom: Jellyseerr

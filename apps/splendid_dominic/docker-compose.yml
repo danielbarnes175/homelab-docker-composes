@@ -1,0 +1,37 @@
+name: splendid_dominic
+services:
+    immich-public-proxy:
+        cpu_shares: 90
+        command: []
+        container_name: immich-public-proxy
+        deploy:
+            resources:
+                limits:
+                    memory: "16532897792"
+        environment:
+            CACHE_AGE: "2592000"
+            IMMICH_URL: http://192.168.1.116:2283
+            PORT: "3000"
+        hostname: immich-public-proxy
+        image: alangrainger/immich-public-proxy:latest
+        network_mode: bridge
+        ports:
+            - target: 3000
+              published: "3000"
+              protocol: tcp
+        restart: always
+networks:
+    default:
+        name: splendid_dominic_default
+x-casaos:
+    author: self
+    category: self
+    hostname: 192.168.1.116
+    icon: ""
+    index: /
+    is_uncontrolled: false
+    port_map: "3000"
+    scheme: http
+    store_app_id: splendid_dominic
+    title:
+        custom: Immich Public Proxy
