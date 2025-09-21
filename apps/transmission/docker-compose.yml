@@ -13,7 +13,7 @@ services:
             PUID: "1000"
             TZ: Europe/London
             USER: casaos
-        image: linuxserver/transmission:4.0.6
+        image: linuxserver/transmission:2021.11.18
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmission/icon.png
         network_mode: bridge
