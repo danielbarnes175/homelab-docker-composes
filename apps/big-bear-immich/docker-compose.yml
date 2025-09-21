@@ -14,7 +14,7 @@ services:
             POSTGRES_PASSWORD: casaos
             POSTGRES_USER: casaos
         hostname: immich-postgres
-        image: ghcr.io/immich-app/postgres:16-vectorchord0.3.0-pgvectors0.2.0
+        image: ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.2.0
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
         networks:
