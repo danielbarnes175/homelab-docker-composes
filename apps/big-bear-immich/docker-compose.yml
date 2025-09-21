@@ -42,7 +42,7 @@ services:
             DB_USERNAME: casaos
             REDIS_HOSTNAME: immich-redis
         hostname: immich-machine-learning
-        image: ghcr.io/immich-app/immich-machine-learning:1.142.1
+        image: ghcr.io/immich-app/immich-machine-learning:v1.142.1
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
         networks:
