@@ -2,7 +2,7 @@ name: big-bear-mealie
 services:
     app:
         container_name: big-bear-mealie
-        image: hkotel/mealie:v3.2.1
+        image: hkotel/mealie:v3.3.1
         labels:
             icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/mealie.png
         networks:
