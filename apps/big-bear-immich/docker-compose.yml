@@ -22,7 +22,7 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/big-bear-immich/pgdata
+              source: /DATA/AppData/big-bear-immich/pgdata-16
               target: /var/lib/postgresql/data
               bind:
                 create_host_path: true
