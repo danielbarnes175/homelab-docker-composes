@@ -11,7 +11,7 @@ services:
                 reservations:
                     memory: "67108864"
         hostname: adguard-home
-        image: adguard/adguardhome:v0.107.67
+        image: adguard/adguardhome:v0.107.69
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/AdGuardHome/icon.png
         network_mode: bridge
