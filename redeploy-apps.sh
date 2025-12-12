@@ -21,7 +21,7 @@ if [ ! -d "$APPS_DIR" ]; then
   exit 1
 fi
 
-# decide sudo for casaos-cli
+# decide sudo for casaos-cli (and docker compose, usually same requirement)
 if [ "${EUID:-$(id -u)}" -ne 0 ]; then
   RUN="sudo"
 else
@@ -35,6 +35,11 @@ if [ ${#compose_files[@]} -eq 0 ]; then
   echo "No docker-compose.yml files found under $APPS_DIR"
   exit 0
 fi
+
+# temp files cleanup
+tmp_dir="$(mktemp -d)"
+cleanup() { rm -rf "$tmp_dir"; }
+trap cleanup EXIT
 
 echo "Repo root: $REPO_ROOT"
 echo "Apps dir : $APPS_DIR"
@@ -53,20 +58,48 @@ for compose in "${compose_files[@]}"; do
   fi
 
   abs_compose="$(readlink -f "$compose" || echo "$compose")"
+  compose_dir="$(dirname "$abs_compose")"
+  app_env="$compose_dir/.env"
+  rendered="$tmp_dir/${appdir}.rendered.yml"
+
   echo "──> Checking: $appdir ($abs_compose)"
 
-  # 1) Dry-run first to catch obvious conflicts (ports in use, etc.)
-  if ! $RUN casaos-cli app-management install --dry-run -f "$abs_compose" 2>dryrun.err; then
-    echo "    Dry-run failed. Reason:"
-    sed 's/^/    /' dryrun.err || true
+  # Pre-render the compose file so *Compose* (not bash, not casaos-cli) expands ${VARS}
+  # This makes ports/environment/etc fully concrete, regardless of .env formatting quirks.
+  if [ -f "$app_env" ]; then
+    echo "    Rendering with env: $app_env"
+    if ! $RUN docker compose --env-file "$app_env" -f "$abs_compose" config > "$rendered" 2> "$tmp_dir/render.err"; then
+      echo "    Render failed. Reason:"
+      sed 's/^/    /' "$tmp_dir/render.err" || true
+      echo "    Skipping $appdir due to render error."
+      skip_count=$((skip_count+1))
+      echo
+      continue
+    fi
+  else
+    echo "    Rendering (no app .env found at $app_env)"
+    if ! $RUN docker compose -f "$abs_compose" config > "$rendered" 2> "$tmp_dir/render.err"; then
+      echo "    Render failed. Reason:"
+      sed 's/^/    /' "$tmp_dir/render.err" || true
+      echo "    Skipping $appdir due to render error."
+      skip_count=$((skip_count+1))
+      echo
+      continue
+    fi
+  fi
 
-    if grep -qi 'ports in use' dryrun.err; then
+  abs_compose="$rendered"
+
+  # 1) Dry-run first to catch obvious conflicts (ports in use, etc.)
+  if ! $RUN casaos-cli app-management install --dry-run -f "$abs_compose" 2> "$tmp_dir/dryrun.err"; then
+    echo "    Dry-run failed. Reason:"
+    sed 's/^/    /' "$tmp_dir/dryrun.err" || true
+
+    if grep -qi 'ports in use' "$tmp_dir/dryrun.err"; then
       echo "    Skipping $appdir (ports in use). Stop/uninstall the existing instance first, then rerun."
-      # optional: show likely ports from the compose (best-effort grep)
-      echo "    Hint: ports in compose (best-effort parse):"
+      echo "    Hint: ports in rendered compose (best-effort parse):"
       awk '/ports:/,/^[^[:space:]-]/ { if ($1 ~ /^-\s*"?[0-9]/) print "      " $0 }' "$abs_compose" || true
       skip_count=$((skip_count+1))
-      rm -f dryrun.err
       echo
       continue
     fi
@@ -74,11 +107,9 @@ for compose in "${compose_files[@]}"; do
     # other errors → report and continue
     echo "    Skipping $appdir due to dry-run error."
     skip_count=$((skip_count+1))
-    rm -f dryrun.err
     echo
     continue
   fi
-  rm -f dryrun.err
 
   # 2) Real install
   echo "    Installing..."
