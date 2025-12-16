@@ -1,6 +1,8 @@
 name: big-bear-bookstack
 services:
     big-bear-bookstack:
+        env_file:
+        - .env
         cpu_shares: 90
         command: []
         container_name: big-bear-bookstack
@@ -47,6 +49,8 @@ services:
                   description:
                     en_us: 'Container Path: /config'
     big-bear-bookstack-db:
+        env_file:
+        - .env
         cpu_shares: 90
         command: []
         container_name: big-bear-bookstack-db
