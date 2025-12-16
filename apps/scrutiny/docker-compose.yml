@@ -50,43 +50,6 @@ services:
               read_only: true
               bind:
                 create_host_path: true
-        x-casaos:
-            ports:
-                - container: "8080"
-                  description:
-                    en_us: 'Container Port: 8080'
-                - container: "8086"
-                  description:
-                    en_us: 'Container Port: 8086'
-            volumes:
-                - container: /opt/scrutiny/config
-                  description:
-                    en_us: 'Container Path: /opt/scrutiny/config'
-                - container: /opt/scrutiny/influxdb
-                  description:
-                    en_us: 'Container Path: /opt/scrutiny/influxdb'
-                - container: /run/udev
-                  description:
-                    en_us: 'Container Path: /run/udev'
 networks:
     default:
         name: big-bear-scrutiny_default
-x-casaos:
-    architectures:
-        - amd64
-        - arm64
-    author: BigBearTechWorld
-    category: BigBearCasaOS
-    description:
-        en_us: If you run a server with more than a couple of hard drives, you're probably already familiar with S.M.A.R.T and the smartd daemon.
-    developer: analogj
-    icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/scrutiny.png
-    is_uncontrolled: false
-    main: big-bear-scrutiny
-    port_map: "38080"
-    store_app_id: big-bear-scrutiny
-    tagline:
-        en_us: Monitor your server's hard disk health
-    thumbnail: ""
-    title:
-        en_us: Scrutiny

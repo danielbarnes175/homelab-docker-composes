@@ -23,15 +23,3 @@ services:
 networks:
     default:
         name: splendid_dominic_default
-x-casaos:
-    author: self
-    category: self
-    hostname: 192.168.1.116
-    icon: ""
-    index: /
-    is_uncontrolled: false
-    port_map: "3000"
-    scheme: http
-    store_app_id: splendid_dominic
-    title:
-        custom: Immich Public Proxy

@@ -76,45 +76,9 @@ services:
               target: /config
               bind:
                 create_host_path: true
-        x-casaos:
-            ports:
-                - container: "3306"
-                  description:
-                    en_us: 'Container Port: 3306'
-            volumes:
-                - container: /config
-                  description:
-                    en_us: 'Container Path: /config'
 networks:
     big_bear_bookstack_network:
         name: big-bear-bookstack_big_bear_bookstack_network
         driver: bridge
     default:
         name: big-bear-bookstack_default
-x-casaos:
-    architectures:
-        - amd64
-        - arm64
-    author: BigBearTechWorld
-    category: BigBearCasaOS
-    description:
-        en_us: BookStack is a simple, self-hosted, easy-to-use platform for organising and storing information. Default login admin@admin.com password password
-    developer: Dan Brown
-    hostname: ""
-    icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
-    index: /
-    is_uncontrolled: false
-    main: big-bear-bookstack
-    port_map: "8139"
-    scheme: http
-    store_app_id: big-bear-bookstack
-    tagline:
-        en_us: BookStack
-    thumbnail: ""
-    tips:
-        before_install:
-            en_us: |
-                Before you install read this: https://community.bigbeartechworld.com/t/added-bookstack-to-bigbearcasaos/1262#p-2263-documentation-3
-    title:
-        custom: ""
-        en_us: bookstack

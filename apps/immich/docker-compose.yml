@@ -116,26 +116,3 @@ networks:
         driver: bridge
     default:
         name: big-bear-immich_default
-x-casaos:
-    architectures:
-        - amd64
-        - arm64
-    author: BigBearTechWorld
-    category: BigBearCasaOS
-    description:
-        en_us: Self-hosted photo and video storage.
-    developer: ""
-    hostname: ""
-    icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
-    index: /
-    is_uncontrolled: false
-    main: immich-server
-    port_map: "2283"
-    scheme: http
-    store_app_id: big-bear-immich
-    tagline:
-        en_us: Immich
-    thumbnail: ""
-    title:
-        custom: ""
-        en_us: Immich

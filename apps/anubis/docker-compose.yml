@@ -1,4 +1,4 @@
-name: cheerful_belen
+name: anubis
 services:
     anubis:
         cpu_shares: 90
@@ -41,16 +41,3 @@ services:
 networks:
     default:
         name: cheerful_belen_default
-x-casaos:
-    author: self
-    category: self
-    hostname: ""
-    icon: https://github.com/TecharoHQ/anubis/raw/main/web/static/img/happy.webp
-    index: /
-    is_uncontrolled: false
-    port_map: "1337"
-    scheme: http
-    store_app_id: cheerful_belen
-    title:
-        custom: ""
-        en_us: anubis

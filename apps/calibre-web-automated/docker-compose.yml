@@ -1,4 +1,4 @@
-name: empathetic_thiago
+name: calibre-web-automated
 services:
     calibre-web-automated:
         cpu_shares: 90
@@ -32,16 +32,4 @@ services:
               target: /calibre-library
 networks:
     default:
-        name: empathetic_thiago_default
-x-casaos:
-    author: self
-    category: self
-    hostname: ""
-    icon: ""
-    index: /
-    is_uncontrolled: false
-    port_map: "8083"
-    scheme: http
-    store_app_id: empathetic_thiago
-    title:
-        custom: Calibre Web Automated
+        name: calibre_web_automated_default

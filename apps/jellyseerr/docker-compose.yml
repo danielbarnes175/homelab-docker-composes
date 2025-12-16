@@ -1,4 +1,4 @@
-name: lively_alain
+name: jellyseerr
 services:
     jellyseerr:
         cpu_shares: 90
@@ -10,7 +10,7 @@ services:
                     memory: "16530800640"
         environment:
             LOG_LEVEL: debug
-            TZ: Asia/Tashkent
+            TZ: America/Chicago
         hostname: jellyseerr
         image: fallenbagel/jellyseerr:latest
         network_mode: bridge
@@ -25,16 +25,4 @@ services:
               target: /app/config
 networks:
     default:
-        name: lively_alain_default
-x-casaos:
-    author: self
-    category: self
-    hostname: ""
-    icon: ""
-    index: /
-    is_uncontrolled: false
-    port_map: "5055"
-    scheme: http
-    store_app_id: lively_alain
-    title:
-        custom: Jellyseerr
+        name: jellyseerr_default
