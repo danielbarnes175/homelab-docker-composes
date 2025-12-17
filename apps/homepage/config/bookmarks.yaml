@@ -4,15 +4,19 @@
 
 - Developer:
     - Github:
-        - abbr: GH
-          href: https://github.com/
+        - href: https://github.com/
+        - icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/github-light.png
+    - Cloudflare:
+        - href: https://dash.cloudflare.com/
+    - Bitwarden:
+        - href: https://vault.bitwarden.com/
+    - Tailscale:
+        - href: https://login.tailscale.com/admin/machines/
+- Media:
+    - OnHockey:
+        - href: https://onhockey.tv/
+    - ESPN:
+        - href: https://www.espn.com/watch/catalog/1a5f0227-a13e-396c-8cea-8961bc288666/nhl#bucketId=29799&sourceCollection=Browse_By_League_%28ESPN+%29
+    - Anime:
+        - href: https://www.miruro.tv/
 
-- Social:
-    - Reddit:
-        - abbr: RE
-          href: https://reddit.com/
-
-- Entertainment:
-    - YouTube:
-        - abbr: YT
-          href: https://youtube.com/
