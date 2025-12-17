@@ -23,10 +23,10 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/$AppID/data
+              source: /DATA/AppData/nginxproxymanager/data
               target: /data
             - type: bind
-              source: /DATA/AppData/$AppID/etc/letsencrypt
+              source: /DATA/AppData/nginxproxymanager/etc/letsencrypt
               target: /etc/letsencrypt
 networks:
     default:

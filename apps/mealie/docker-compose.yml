@@ -15,7 +15,7 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/$AppID/data
+              source: /DATA/AppData/mealie/data
               target: /app/data
               bind:
                 create_host_path: true

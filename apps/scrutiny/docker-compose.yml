@@ -35,12 +35,12 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/$AppID/config
+              source: /DATA/AppData/scrutiny/config
               target: /opt/scrutiny/config
               bind:
                 create_host_path: true
             - type: bind
-              source: /DATA/AppData/$AppID/influxdb
+              source: /DATA/AppData/scrutiny/influxdb
               target: /opt/scrutiny/influxdb
               bind:
                 create_host_path: true
