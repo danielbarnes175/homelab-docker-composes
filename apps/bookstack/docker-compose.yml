@@ -1,13 +1,13 @@
-name: big-bear-bookstack
+name: bookstack
 services:
-    big-bear-bookstack:
+    bookstack:
         env_file:
         - .env
         cpu_shares: 90
         command: []
-        container_name: big-bear-bookstack
+        container_name: bookstack
         depends_on:
-            big-bear-bookstack-db:
+            bookstack-db:
                 condition: service_started
                 required: true
         deploy:
@@ -18,15 +18,15 @@ services:
             APP_KEY: base64:3w/hRS2HYVFH5tJqD9AFlyurTh8mBByMKeMRyH9kEEQ=
             APP_URL: https://wiki.bballdaniel3.com
             DB_DATABASE: bookstackapp
-            DB_HOST: big-bear-bookstack-db
+            DB_HOST: bookstack-db
             DB_PASSWORD: a3e8949f-484c-4877-afdb-391f892f9bb6
             DB_USERNAME: bigbear
-        hostname: big-bear-bookstack
+        hostname: bookstack
         image: linuxserver/bookstack:25.11.20251109
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
         networks:
-            big_bear_bookstack_network: null
+            bookstack_network: null
         ports:
             - mode: ingress
               target: 80
@@ -35,7 +35,7 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/big-bear-bookstack/config
+              source: /DATA/AppData/bookstack/config
               target: /config
               bind:
                 create_host_path: true
@@ -48,12 +48,12 @@ services:
                 - container: /config
                   description:
                     en_us: 'Container Path: /config'
-    big-bear-bookstack-db:
+    bookstack-db:
         env_file:
         - .env
         cpu_shares: 90
         command: []
-        container_name: big-bear-bookstack-db
+        container_name: bookstack-db
         deploy:
             resources:
                 limits:
@@ -63,22 +63,22 @@ services:
             MYSQL_PASSWORD: a3e8949f-484c-4877-afdb-391f892f9bb6
             MYSQL_ROOT_PASSWORD: 793e92b7-58d2-47b9-aae5-b8c7d58bd699
             MYSQL_USER: bigbear
-        hostname: big-bear-bookstack-db
+        hostname: bookstack-db
         image: linuxserver/mariadb:latest
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
         networks:
-            big_bear_bookstack_network: null
+            bookstack_network: null
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/big-bear-bookstack/mysql
+              source: /DATA/AppData/bookstack/mysql
               target: /config
               bind:
                 create_host_path: true
 networks:
-    big_bear_bookstack_network:
-        name: big-bear-bookstack_big_bear_bookstack_network
+    bookstack_network:
+        name: bookstack_network
         driver: bridge
     default:
-        name: big-bear-bookstack_default
+        name: bookstack_default
