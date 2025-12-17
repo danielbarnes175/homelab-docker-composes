@@ -30,7 +30,7 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/$AppID/config
+              source: /DATA/AppData/transmission/config
               target: /config
             - type: bind
               source: /DATA/Downloads

@@ -17,7 +17,7 @@ services:
         restart: always
         volumes:
             - type: bind
-              source: /DATA/AppData/$AppID/data
+              source: /DATA/AppData/grafana/data
               target: /var/lib/grafana
 networks:
     default:
