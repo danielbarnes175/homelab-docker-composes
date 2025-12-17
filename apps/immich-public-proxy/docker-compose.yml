@@ -1,4 +1,4 @@
-name: splendid_dominic
+name: immich-public-proxy
 services:
     immich-public-proxy:
         cpu_shares: 90
@@ -22,4 +22,4 @@ services:
         restart: always
 networks:
     default:
-        name: splendid_dominic_default
+        name: immich_public_proxy_default

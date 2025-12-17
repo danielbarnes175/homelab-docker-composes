@@ -1,4 +1,4 @@
-name: big-bear-immich
+name: immich
 services:
     database:
         cpu_shares: 90
@@ -18,11 +18,11 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
         networks:
-            big_bear_immich_network: null
+            immich_network: null
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/big-bear-immich/pgdata-16
+              source: /DATA/AppData/immich/pgdata-16
               target: /var/lib/postgresql/data
               bind:
                 create_host_path: true
@@ -46,11 +46,11 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
         networks:
-            big_bear_immich_network: null
+            immich_network: null
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/big-bear-immich/model-cache
+              source: /DATA/AppData/immich/model-cache
               target: /cache
               bind:
                 create_host_path: true
@@ -82,7 +82,7 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
         networks:
-            big_bear_immich_network: null
+            immich_network: null
         ports:
             - mode: ingress
               target: 2283
@@ -91,7 +91,7 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData/big-bear-immich/upload
+              source: /DATA/AppData/immich/upload
               target: /usr/src/app/upload
               bind:
                 create_host_path: true
@@ -108,11 +108,11 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
         networks:
-            big_bear_immich_network: null
+            immich_network: null
         restart: always
 networks:
-    big_bear_immich_network:
-        name: big-bear-immich_big_bear_immich_network
+    immich_network:
+        name: immich_network
         driver: bridge
     default:
-        name: big-bear-immich_default
+        name: immich_default

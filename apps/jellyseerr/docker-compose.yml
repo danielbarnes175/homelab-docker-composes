@@ -21,7 +21,7 @@ services:
         restart: unless-stopped
         volumes:
             - type: bind
-              source: /DATA/AppData//app/config
+              source: /DATA/AppData/jellyseerr/config
               target: /app/config
 networks:
     default:
