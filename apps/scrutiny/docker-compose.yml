@@ -1,9 +1,9 @@
-name: big-bear-scrutiny
+name: scrutiny
 services:
-    big-bear-scrutiny:
+    scrutiny:
         cap_add:
             - SYS_RAWIO
-        container_name: big-bear-scrutiny
+        container_name: scrutiny
         devices:
             - /dev/sda:/dev/sda
             - /dev/nvme0:/dev/nvme0
@@ -52,4 +52,4 @@ services:
                 create_host_path: true
 networks:
     default:
-        name: big-bear-scrutiny_default
+        name: scrutiny_default
