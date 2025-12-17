@@ -2,17 +2,64 @@
 # For configuration options and examples, please see:
 # https://gethomepage.dev/configs/services/
 
-- My First Group:
-    - My First Service:
-        href: http://localhost/
-        description: Homepage is awesome
+- Media Management:
+    - JellyFin:
+        href: https://jellyfin.bballdaniel3.com/
+    - JellySeerr:
+        href: https://jellyseerr.bballdaniel3.com/
+    - Radarr:
+        href: https://radarr.bballdaniel3.com/
+    - Sonarr:
+        href: https://sonarr.bballdaniel3.com/
+    - Bazarr:
+        href: https://bazarr.bballdaniel3.com/
+    - Prowlarr:
+        href: https://prowlarr.bballdaniel3.com/
+    - Transmission:
+        href: https://transmission.bballdaniel3.com/
+    
 
-- My Second Group:
-    - My Second Service:
-        href: http://localhost/
-        description: Homepage is the best
+- Monitoring / Management:
+    - Portainer:
+        href: https://portainer.bballdaniel3.com/
+    - Nginx Proxy Manager:
+        href: https://npm.bballdaniel3.com/
+    - Uptime Kuma:
+        href: https://uptime.bballdaniel3.com/
+    - Authentik:
+        href: https://auth.bballdaniel3.com
+    - Backrest:
+        href: https://backrest.bballdaniel3.com/
+    - Adguard Home:
+        href: https://adguard.bballdaniel3.com/
+    - Beszel:
+        href: https://beszel.bballdaniel3.com/
+    - Grafana:
+        href: https://grafana.bballdaniel3.com/
+    - Scrutiny:
+        href: https://scrutiny.bballdaniel3.com/
 
-- My Third Group:
-    - My Third Service:
-        href: http://localhost/
-        description: Homepage is 😎
+- Photos:
+    - Immich:
+        href: https://photos.bballdaniel3.com/
+    - Immich Public Proxy:
+        href: https://photoshare.bballdaniel3.com/
+
+- Web Server:
+    - bballdaniel3.com:
+        href: https://bballdaniel3.com/
+    - BookStack:
+        href: https://wiki.bballdaniel3.com/
+    - Calibre Web Automated:
+        href: https://books.bballdaniel3.com/
+    - Gitea:
+        href: https://git.bballdaniel3.com/
+
+- Miscellaneous:
+    - Crafty Controller:
+        href: https://crafty.bballdaniel3.com/panel/dashboard
+    - Mealie:
+        href: https://mealie.bballdaniel3.com/
+    - RSS:
+        href: https://rss.bballdaniel3.com
+

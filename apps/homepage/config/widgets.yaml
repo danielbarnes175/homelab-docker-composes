@@ -5,8 +5,19 @@
 - resources:
     cpu: true
     memory: true
-    disk: /
+    refresh: 3000
+    network: true
+    cputemp: true
+    units: imperial
 
 - search:
     provider: duckduckgo
     target: _blank
+
+# 1/23/22, 1:37 PM
+- datetime:
+    text_size: xl
+    format:
+        dateStyle: short
+        timeStyle: short
+        hour12: true
