@@ -28,6 +28,8 @@ services:
             - type: bind
               source: /DATA/AppData/freshrss/extensions
               target: /var/www/FreshRSS/extensions
+        env_file:
+            - .env
 networks:
     default:
         name: freshrss_default

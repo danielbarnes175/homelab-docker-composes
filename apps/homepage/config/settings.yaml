@@ -5,3 +5,26 @@
 providers:
   openweathermap: openweathermapapikey
   weatherapi: weatherapiapikey
+
+layout:
+  Quick Links:
+    header: true
+    style: row
+    columns: 3
+  Admin:
+    header: true
+    style: row
+    columns: 6
+  Media:
+    header: true
+    style: columns
+  Web Server:
+    header: true
+    style: columns
+  Photos:
+    header: true
+    style: columns
+  Miscellaneous:
+    style: row
+    columns: 3
+

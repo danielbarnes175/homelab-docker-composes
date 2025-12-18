@@ -2,7 +2,7 @@
 # For configuration options and examples, please see:
 # https://gethomepage.dev/configs/services/
 
-- Media Management:
+- Media:
     - JellyFin:
         href: https://jellyfin.bballdaniel3.com/
     - JellySeerr:
@@ -18,8 +18,9 @@
     - Transmission:
         href: https://transmission.bballdaniel3.com/
     
-
-- Monitoring / Management:
+- Admin:
+    - OPNsense:
+        href: https://192.168.1.1/ui/core/dashboard
     - Portainer:
         href: https://portainer.bballdaniel3.com/
     - Nginx Proxy Manager:
@@ -58,8 +59,41 @@
 - Miscellaneous:
     - Crafty Controller:
         href: https://crafty.bballdaniel3.com/panel/dashboard
+        widget:
+            type: customapi
+            url: https://crafty.bballdaniel3.com/api/v2/servers/18d8f6cc-bec1-450f-810d-437757605ee7/stats # in this line /1/ is the server ID, if you have multiple servers, you can change this number to a specific server of your choice
+            method: GET 
+            headers: 
+                Authorization: Bearer {{HOMEPAGE_VAR_CRAFTY_TOKEN}} #this will be your API token that you generate within the webUI
+            mappings:
+              - field: status 
+                label: Status
+                format: text 
+              - field: 
+                   data: online
+                label: players
+                format: number
+              - field: 
+                   data: cpu
+                label: CPU
+                format: percent
+              - field: 
+                   data: mem_percent
+                label: RAM
+                format: percent
     - Mealie:
         href: https://mealie.bballdaniel3.com/
+        widget:
+            type: mealie
+            url: https://mealie.bballdaniel3.com
+            key: {{HOMEPAGE_VAR_MEALIE_TOKEN}}
+            version: 2
     - RSS:
         href: https://rss.bballdaniel3.com
+        widget:
+            type: freshrss
+            url: https://rss.bballdaniel3.com
+            username: tassadar
+            password: {{HOMEPAGE_VAR_FRESHRSS_API_KEY}}
+
 
