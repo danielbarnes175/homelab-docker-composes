@@ -4,6 +4,8 @@ services:
     container_name: homepage
     ports:
       - 7778:3000
+    labels:
+      tsdproxy.enable: true
     volumes:
       - /home/tassadar/homelab-docker-composes/apps/homepage/config:/app/config # Make sure your local config directory exists
       - /var/run/docker.sock:/var/run/docker.sock:ro # (optional) For docker integrations

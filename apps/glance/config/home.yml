@@ -1,0 +1,137 @@
+- name: Home
+#   # Optionally, if you only have a single page you can hide the desktop navigation for a cleaner look
+#   # hide-desktop-navigation: true
+  columns:
+    - size: small
+      widgets:
+        - type: calendar
+          first-day-of-week: sunday
+
+        - type: rss
+          limit: 20
+          collapse-after: 3
+          feeds:
+            - url: https://rss.bballdaniel3.com/api/query.php?user=tassadar&t=pSwDnuCFmwukTcrx092bK&f=rss
+
+    - size: full
+      widgets:
+        - type: bookmarks
+          groups:
+            - title: Quick Links
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: Github
+                  url: https://github.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/github-light.png
+                - title: Cloudflare
+                  url: https://dash.cloudflare.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cloudflare.png
+                - title: Bitwarden
+                  url: https://vault.bitwarden.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bitwarden.png
+                - title: Tailscale
+                  url: https://login.tailscale.com/admin/machines/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png
+                - title: OnHockey
+                  url: https://onhockey.tv/
+                  icon: https://www.onhockey.tv/favicon.ico
+                - title: ESPN
+                  url: https://www.espn.com/watch/catalog/1a5f0227-a13e-396c-8cea-8961bc288666/nhl
+                  icon: https://espn.com/favicon.ico
+                - title: Anime
+                  url: https://www.miruro.tv/
+                  icon: https://www.miruro.tv/favicon.ico
+
+            - title: Media
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: Jellyfin
+                  url: https://jellyfin.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png
+                - title: Jellyseerr
+                  url: https://jellyseerr.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyseerr.png
+                - title: Radarr
+                  url: https://radarr.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png
+                - title: Sonarr
+                  url: https://sonarr.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png
+                - title: Bazarr
+                  url: https://bazarr.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bazarr.png
+                - title: Prowlarr
+                  url: https://prowlarr.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png
+                - title: Transmission
+                  url: https://transmission.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/transmission.png
+
+            - title: Photos
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: Immich
+                  url: https://photos.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/immich.png
+                - title: Immich Public Proxy
+                  url: https://photoshare.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/immich-public-proxy.png
+
+            - title: Admin
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: OPNsense
+                  url: https://192.168.1.1/ui/core/dashboard
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opnsense.png
+                - title: Portainer
+                  url: https://portainer.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/portainer.png
+                - title: Nginx Proxy Manager
+                  url: https://npm.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/nginx-proxy-manager.png
+                - title: Uptime Kuma
+                  url: https://uptime.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/uptime-kuma.png
+                - title: Authentik
+                  url: https://auth.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/authentik.png
+                - title: Backrest
+                  url: https://backrest.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/restic.png
+                - title: AdGuard Home
+                  url: https://adguard.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/adguard-home.png
+                - title: Beszel
+                  url: https://beszel.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/beszel.png
+                - title: Grafana
+                  url: https://grafana.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grafana.png
+                - title: Scrutiny
+                  url: https://scrutiny.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrutiny.png
+
+            - title: Web Server
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: bballdaniel3.com
+                  url: https://bballdaniel3.com/
+                  icon: https://bballdaniel3.com/favicon.ico
+                - title: BookStack
+                  url: https://wiki.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bookstack.png
+                - title: Calibre Web Automated
+                  url: https://books.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/calibre-web.png
+                - title: Gitea
+                  url: https://git.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gitea.png
+
+
+    - size: small
+      widgets:
