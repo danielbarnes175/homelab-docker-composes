@@ -8,6 +8,5 @@ services:
     restart: unless-stopped
     ports:
       - "8008:8080"
-
 volumes:
   datadir:

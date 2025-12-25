@@ -3,7 +3,11 @@ docker:
     local:
         host: unix:///var/run/docker.sock
         targethostname: 172.31.0.1
-files: {}
+files:
+    services:
+        filename: /config/services.yaml
+        defaultProxyProvider: default
+        defaultProxyAccessLog: true
 tailscale:
     providers:
         default:
