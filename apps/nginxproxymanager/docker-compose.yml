@@ -9,7 +9,6 @@ services:
         image: jc21/nginx-proxy-manager:2.13.5
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/NginxProxyManager/icon.png
-            tsdproxy.enable: true
         network_mode: bridge
         ports:
             - target: 80
