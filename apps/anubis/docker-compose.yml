@@ -15,7 +15,7 @@ services:
             OG_PASSTHROUGH: "true"
             POLICY_FNAME: /data/cfg/botPolicy.yaml
             SERVE_ROBOTS_TXT: "true"
-            TARGET: http://192.168.1.116:1234
+            TARGET: http://192.168.1.16:1234
         healthcheck:
             test:
                 - CMD
