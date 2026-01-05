@@ -72,7 +72,7 @@ deploy_one() {
     dc_cmd+=("--env-file" "$app_env")
   fi
 
-  if ! "${dc_cmd[@]}" config >/dev/null 2>&1; then
+  if ! "${dc_cmd[@]}" config; then
     echo "    [$appdir] Config validation failed"
     echo "SKIP:$appdir" >"$tmp_dir/$appdir.result"
     return
