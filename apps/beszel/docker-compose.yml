@@ -26,34 +26,20 @@ services:
               source: /tmp/casaos-compose-app-740425820/beszel_socket
               target: /beszel_socket
     beszel-agent:
-        cpu_shares: 90
-        command: []
+        image: henrygd/beszel-agent
         container_name: beszel-agent
-        deploy:
-            resources:
-                limits:
-                    memory: "16537092096"
-        environment:
-            HUB_URL: http://localhost:8090
-            KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOfcBl9EMFPxnZSQWU5IQ8T0V3tJy0ieDpU6O3bv9dlg
-            LISTEN: /beszel_socket/beszel.sock
-            TOKEN: d37-75b1c670cf-999-ddd7fb5c628
-        hostname: beszel-agent
-        image: henrygd/beszel-agent:latest
-        labels:
-            icon: https://icon.casaos.io/main/all/beszel.png
-        network_mode: host
         restart: unless-stopped
+        network_mode: host
         volumes:
-            - type: bind
-              source: /tmp/casaos-compose-app-740425820/beszel_agent_data
-              target: /var/lib/beszel-agent
-            - type: bind
-              source: /tmp/casaos-compose-app-740425820/beszel_socket
-              target: /beszel_socket
-            - type: bind
-              source: /var/run/docker.sock
-              target: /var/run/docker.sock
+        - /var/run/docker.sock:/var/run/docker.sock:ro
+        - ./beszel_agent_data:/var/lib/beszel-agent
+        # monitor other disks / partitions by mounting a folder in /extra-filesystems
+        # - /mnt/disk/.beszel:/extra-filesystems/sda1:ro
+        environment:
+            LISTEN: 45876
+            KEY: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILrDWV8cylCTaRv0orZoPdA750M3zqeZINP9cmyHo3xk'
+            TOKEN: 1bde2412-332a-4ecf-a22b-54a0c6fdb713
+            HUB_URL: https://beszel.lan.bballdaniel3.com
 networks:
     default:
-        name: peaceful_ezreal_default
+        name: beszel_default
