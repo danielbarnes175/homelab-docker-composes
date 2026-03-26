@@ -22,7 +22,7 @@ services:
             DB_PASSWORD: a3e8949f-484c-4877-afdb-391f892f9bb6
             DB_USERNAME: bigbear
         hostname: bookstack
-        image: linuxserver/bookstack:25.12.20251224
+        image: linuxserver/bookstack:26.03.20260315
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
         networks:
