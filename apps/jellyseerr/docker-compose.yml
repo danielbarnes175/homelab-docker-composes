@@ -12,12 +12,11 @@ services:
             LOG_LEVEL: debug
             TZ: America/Chicago
         hostname: jellyseerr
-        image: fallenbagel/jellyseerr:latest
+        image: ghcr.io/seerr-team/seerr:latest
+        init: true
         network_mode: bridge
         ports:
-            - target: 5055
-              published: "5055"
-              protocol: tcp
+            - 5055:5055
         restart: unless-stopped
         volumes:
             - type: bind
