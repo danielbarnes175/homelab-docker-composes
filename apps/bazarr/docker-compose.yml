@@ -15,7 +15,7 @@ services:
             PUID: "1000"
             TZ: Europe/London
         hostname: bazarr
-        image: linuxserver/bazarr:1.5.4
+        image: linuxserver/bazarr:1.5.6
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Bazarr/icon.png
         network_mode: bridge
