@@ -17,7 +17,7 @@ services:
             PUID: "1000"
             TZ: Etc/UTC
         hostname: jellyfin
-        image: linuxserver/jellyfin:10.11.6
+        image: linuxserver/jellyfin:10.11.7
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Jellyfin/icon.png
         network_mode: bridge
