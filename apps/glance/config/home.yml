@@ -131,6 +131,9 @@
                 - title: Gitea
                   url: https://git.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gitea.png
+                - title: Paperless
+                  url: https://paperless.lan.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/paperless.png
 
 
     - size: small
