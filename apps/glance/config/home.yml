@@ -79,6 +79,9 @@
                 - title: Immich Public Proxy
                   url: https://photoshare.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/immich-public-proxy.png
+                - title: Mazanoke (Image Editing)
+                  url: https://mazanoke.lan.bballdaniel3.com/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mazanoke.png
 
             - title: Admin
               color: 10 70 50
