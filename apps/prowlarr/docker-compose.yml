@@ -15,7 +15,7 @@ services:
             PUID: "1000"
             TZ: Europe/London
         hostname: prowlarr
-        image: linuxserver/prowlarr:2.3.5-nightly
+        image: linuxserver/prowlarr:2.3.6-nightly
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Prowlarr/icon.png
         network_mode: bridge
