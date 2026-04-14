@@ -1,0 +1,109 @@
+x-common:
+  database:
+    &db-environment
+    # Do not remove the "&db-password" from the end of the line below, it is important
+    # for Panel functionality.
+    MYSQL_PASSWORD: &db-password "buQ4zY9wU63q1fnQey9YqmOoU9g7tCd1AC"
+    MYSQL_ROOT_PASSWORD: "90r5nXNJwVWRlZo2FYZws1IA5SJeP9yX"
+  panel:
+    &panel-environment
+    APP_URL: "http://servers.lan.bballdaniel3.com"
+    # A list of valid timezones can be found here: http://php.net/manual/en/timezones.php
+    APP_TIMEZONE: "America/Chicago"
+    APP_SERVICE_AUTHOR: "noreply@bballdaniel3.com"
+    # Uncomment the line below and set to a non-empty value if you want to use Let's Encrypt
+    # to generate an SSL certificate for the Panel.
+    # LE_EMAIL: ""
+  mail:
+    &mail-environment
+    MAIL_FROM: "noreply@example.com"
+    MAIL_DRIVER: "smtp"
+    MAIL_HOST: "mail"
+    MAIL_PORT: "1025"
+    MAIL_USERNAME: ""
+    MAIL_PASSWORD: ""
+    MAIL_ENCRYPTION: "true"
+
+#
+# ------------------------------------------------------------------------------------------
+# DANGER ZONE BELOW
+#
+# The remainder of this file likely does not need to be changed. Please only make modifications
+# below if you understand what you are doing.
+#
+services:
+  database:
+    image: mariadb:11
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - "/srv/pterodactyl/database:/var/lib/mysql"
+    environment:
+      <<: *db-environment
+      MYSQL_DATABASE: "panel"
+      MYSQL_USER: "pterodactyl"
+  cache:
+    image: redis:alpine
+    restart: always
+  panel:
+    image: ghcr.io/pterodactyl/panel:latest
+    restart: always
+    ports:
+      - "4544:80"
+      - "4545:443"
+    links:
+      - database
+      - cache
+    volumes:
+      - "/DATA/AppData/pterodactyl/var/:/app/var/"
+      - "/DATA/AppData/pterodactyl/nginx/:/etc/nginx/http.d/"
+      - "/DATA/AppData/pterodactyl/certs/:/etc/letsencrypt/"
+      - "/DATA/AppData/pterodactyl/logs/:/app/storage/logs"
+    environment:
+      <<: [*panel-environment, *mail-environment]
+      DB_PASSWORD: *db-password
+      APP_ENV: "production"
+      APP_ENVIRONMENT_ONLY: "false"
+      CACHE_DRIVER: "redis"
+      SESSION_DRIVER: "redis"
+      QUEUE_DRIVER: "redis"
+      REDIS_HOST: "cache"
+      DB_HOST: "database"
+      DB_PORT: "3306"
+      HASHIDS_LENGTH: 8
+  # Wings is the service that hooks into docker and actually creates your game
+  # servers,
+  wings:
+    image: ghcr.io/pterodactyl/wings:latest
+    restart: always
+    networks:
+      - ptero0
+    # These are the ports exposed by Wings, I don't recommend changing them.
+    ports:
+      - "4546:443"
+      - "4547:2022"
+    tty: true
+    environment:
+      TZ: "America/Chicago"
+      # For ease of setup, this is going to use root user.
+      WINGS_UID: 0
+      WINGS_GID: 0
+      WINGS_USERNAME: root
+    # This is where docker will bind certain parts of container to your actual
+    # host OS. These locations will be used later.
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock" # DO NOT CHANGE
+      - "/var/lib/docker/containers:/var/lib/docker/containers" # DO NOT CHANGE
+      - "/DATA/AppData/pterodactyl/wings/config:/etc/pterodactyl" # Feel free to change.
+      - "/var/lib/pterodactyl:/var/lib/pterodactyl" # DO NOT CHANGE
+      - "/var/log/pterodactyl:/var/log/pterodactyl" # DO NOT CHANGE
+      - "/tmp/pterodactyl/:/tmp/pterodactyl/" # Recommended not to change.
+networks:
+  ptero0:
+    name: ptero0
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.50.0.0/16
+    driver_opts:
+      com.docker.network.bridge.name: ptero0
