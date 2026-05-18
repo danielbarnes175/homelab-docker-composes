@@ -11,7 +11,7 @@
           limit: 20
           collapse-after: 3
           feeds:
-            - url: https://rss.lan.bballdaniel3.com/api/query.php?user=tassadar&t=pSwDnuCFmwukTcrx092bK&f=rss
+            - url: http://192.168.1.16:8749/api/query.php?user=tassadar&t=pSwDnuCFmwukTcrx092bK&f=rss
 
     - size: full
       widgets:
