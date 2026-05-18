@@ -37,9 +37,9 @@ services:
         - /DATA:/extra-filesystems/sda1__DATA:ro
         environment:
             LISTEN: 45876
-            KEY: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOOnpYj9aPd6y7LKeoELvOooUtGhofhgP02tu/5zlgrq'
-            TOKEN: 4f623085-5fde-4003-a990-37a66c8acfd4
-            HUB_URL: https://beszel.lan.bballdaniel3.com
+            KEY: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIImcqDkJIgzXdWeJEgOCGsHrdFxppNP5HgpgQfeI833d'
+            TOKEN: 6fdce897-1b83-47a8-b79c-7d23fbe2166a
+            HUB_URL: http://192.168.1.16:8090
 networks:
     default:
         name: beszel_default
