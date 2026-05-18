@@ -106,16 +106,16 @@
                   url: https://backrest.lan.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/restic.png
                 - title: AdGuard Home
-                  url: https://adguard.bballdaniel3.com/
+                  url: http://192.168.1.1:3000
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/adguard-home.png
                 - title: Beszel
-                  url: https://beszel.bballdaniel3.com/
+                  url: https://beszel.lan.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/beszel.png
                 - title: Grafana
-                  url: https://grafana.bballdaniel3.com/
+                  url: https://grafana.lan.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grafana.png
                 - title: Scrutiny
-                  url: https://scrutiny.bballdaniel3.com/
+                  url: https://scrutiny.lan.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrutiny.png
 
             - title: Web Server
