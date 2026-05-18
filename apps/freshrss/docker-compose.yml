@@ -12,7 +12,7 @@ services:
             CRON_MIN: 1,31
             TZ: ""
         hostname: freshrss
-        image: freshrss/freshrss:1.28.1
+        image: freshrss/freshrss:1.29.0
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/FreshRSS/icon.png
         network_mode: bridge
