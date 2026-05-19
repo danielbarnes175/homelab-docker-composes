@@ -20,14 +20,10 @@ services:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Prowlarr/icon.png
         network_mode: bridge
         ports:
-            - target: 9696
-              published: "9696"
-              protocol: tcp
+            - "9696:9696"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/prowlarr/config
-              target: /config
+            - /DATA/AppData/prowlarr/config:/config
 networks:
     default:
         name: prowlarr_default

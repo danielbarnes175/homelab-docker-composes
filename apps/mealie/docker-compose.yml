@@ -8,17 +8,10 @@ services:
         networks:
             default: null
         ports:
-            - mode: ingress
-              target: 9000
-              published: "9925"
-              protocol: tcp
+            - "9925:9000"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/mealie/data
-              target: /app/data
-              bind:
-                create_host_path: true
+            - /DATA/AppData/mealie/data:/app/data
 networks:
     default:
         name: mealie_default

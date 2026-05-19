@@ -17,27 +17,15 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmission/icon.png
         network_mode: bridge
-        ports:
-            - target: 9091
-              published: "9091"
-              protocol: tcp
-            - target: 51413
-              published: "51413"
-              protocol: tcp
-            - target: 51413
-              published: "51413"
-              protocol: UDP
+    ports:
+      - "9091:9091"
+      - "51413:51413/tcp"
+      - "51413:51413/udp"
         restart: unless-stopped
-        volumes:
-            - type: bind
-              source: /DATA/AppData/transmission/config
-              target: /config
-            - type: bind
-              source: /DATA/Downloads
-              target: /downloads
-            - type: bind
-              source: /DATA/Downloads/watch
-              target: /watch
+    volumes:
+      - /DATA/AppData/transmission/config:/config
+      - /DATA/Downloads:/downloads
+      - /DATA/Downloads/watch:/watch
 networks:
     default:
         name: transmission_default

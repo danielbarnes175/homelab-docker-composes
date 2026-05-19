@@ -21,42 +21,20 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Jellyfin/icon.png
         network_mode: bridge
-        ports:
-            - target: 8096
-              published: "8097"
-              protocol: tcp
-            - target: 8920
-              published: "8921"
-              protocol: tcp
-            - target: 7359
-              published: "7359"
-              protocol: tcp
-            - target: 1900
-              published: "1901"
-              protocol: tcp
+    ports:
+      - "8097:8096"
+      - "8921:8920"
+      - "7359:7359"
+      - "1901:1900"
         restart: unless-stopped
-        volumes:
-            - type: bind
-              source: /DATA/AppData/jellyfin/config
-              target: /config
-            - type: bind
-              source: /DATA/Media
-              target: /Media
-            - type: bind
-              source: /opt/vc/lib
-              target: /opt/vc/lib
-            - type: bind
-              source: /DATA/Media/TV Shows
-              target: /data/tvshows
-            - type: bind
-              source: /DATA/Media/Movies
-              target: /data/movies
-            - type: bind
-              source: //media/devmon/sdb2-ata-TOSHIBA_MQ04UBB4/CasaShare/JellyFin
-              target: /JellyFin
-            - type: bind
-              source: /dev/dri
-              target: /dev/dri
+    volumes:
+      - /DATA/AppData/jellyfin/config:/config
+      - /DATA/Media:/Media
+      - /opt/vc/lib:/opt/vc/lib
+      - /DATA/Media/TV Shows:/data/tvshows
+      - /DATA/Media/Movies:/data/movies
+      - //media/devmon/sdb2-ata-TOSHIBA_MQ04UBB4/CasaShare/JellyFin:/JellyFin
+      - /dev/dri:/dev/dri
 networks:
     default:
         name: jellyfin_default

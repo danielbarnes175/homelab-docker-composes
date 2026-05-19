@@ -28,17 +28,10 @@ services:
         networks:
             bookstack_network: null
         ports:
-            - mode: ingress
-              target: 80
-              published: "8139"
-              protocol: tcp
+            - "8139:80"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/bookstack/config
-              target: /config
-              bind:
-                create_host_path: true
+            - /DATA/AppData/bookstack/config:/config
         x-casaos:
             ports:
                 - container: "80"
@@ -71,11 +64,7 @@ services:
             bookstack_network: null
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/bookstack/mysql
-              target: /config
-              bind:
-                create_host_path: true
+            - /DATA/AppData/bookstack/mysql:/config
 networks:
     bookstack_network:
         name: bookstack_network

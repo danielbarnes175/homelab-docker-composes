@@ -16,14 +16,10 @@ services:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/UptimeKuma/icon.png
         network_mode: bridge
         ports:
-            - target: 3001
-              published: "3456"
-              protocol: tcp
+            - "3456:3001"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/uptimekuma/app/data
-              target: /app/data
+            - /DATA/AppData/uptimekuma/app/data:/app/data
 networks:
     default:
         name: uptimekuma_default

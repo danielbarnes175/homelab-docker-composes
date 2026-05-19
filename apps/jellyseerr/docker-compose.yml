@@ -19,9 +19,7 @@ services:
             - 5055:5055
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/jellyseerr/config
-              target: /app/config
+            - /DATA/AppData/jellyseerr/config:/app/config
 networks:
     default:
         name: jellyseerr_default

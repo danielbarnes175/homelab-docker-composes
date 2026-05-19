@@ -19,24 +19,14 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Bazarr/icon.png
         network_mode: bridge
-        ports:
-            - target: 6767
-              published: "6767"
-              protocol: tcp
+    ports:
+      - "6767:6767"
         restart: unless-stopped
-        volumes:
-            - type: bind
-              source: /DATA/Media/Movies
-              target: /movies
-            - type: bind
-              source: /DATA/Media/TV Shows
-              target: /tv
-            - type: bind
-              source: /DATA/AppData/bazarr/config
-              target: /config
-            - type: bind
-              source: /DATA/Downloads
-              target: /downloads
+    volumes:
+      - /DATA/Media/Movies:/movies
+      - /DATA/Media/TV Shows:/tv
+      - /DATA/AppData/bazarr/config:/config
+      - /DATA/Downloads:/downloads
 networks:
     default:
         name: bazarr_default

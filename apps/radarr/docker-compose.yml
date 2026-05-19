@@ -20,20 +20,12 @@ services:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Radarr/icon.png
         network_mode: bridge
         ports:
-            - target: 7878
-              published: "7878"
-              protocol: tcp
+            - "7878:7878"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/radarr/config
-              target: /config
-            - type: bind
-              source: /DATA/Media/Movies
-              target: /data/movies
-            - type: bind
-              source: /DATA/Downloads
-              target: /downloads
+            - /DATA/AppData/radarr/config:/config
+            - /DATA/Media/Movies:/data/movies
+            - /DATA/Downloads:/downloads
 networks:
     default:
         name: radarr_default

@@ -433,36 +433,14 @@ services:
               target: 25600
               published: "25600"
               protocol: tcp
-            - target: 8100
-              published: "8100"
-              protocol: tcp
+            - "8100:8100"
         restart: always
-        volumes:
-            - type: bind
-              source: /DATA/AppData/crafty/backups
-              target: /crafty/backups
-              bind:
-                create_host_path: true
-            - type: bind
-              source: /DATA/AppData/crafty/logs
-              target: /crafty/logs
-              bind:
-                create_host_path: true
-            - type: bind
-              source: /DATA/AppData/crafty/servers
-              target: /crafty/servers
-              bind:
-                create_host_path: true
-            - type: bind
-              source: /DATA/AppData/crafty/config
-              target: /crafty/app/config
-              bind:
-                create_host_path: true
-            - type: bind
-              source: /DATA/AppData/crafty/import
-              target: /crafty/import
-              bind:
-                create_host_path: true
+    volumes:
+      - /DATA/AppData/crafty/backups:/crafty/backups
+      - /DATA/AppData/crafty/logs:/crafty/logs
+      - /DATA/AppData/crafty/servers:/crafty/servers
+      - /DATA/AppData/crafty/config:/crafty/app/config
+      - /DATA/AppData/crafty/import:/crafty/import
 networks:
     default:
         name: crafty_default

@@ -14,17 +14,11 @@ services:
             icon: https://icon.casaos.io/main/all/beszel.png
         network_mode: bridge
         ports:
-            - target: 8090
-              published: "8090"
-              protocol: tcp
+            - "8090:8090"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/beszel/beszel_data
-              target: /beszel_data
-            - type: bind
-              source: /DATA/AppData/beszel/beszel_socket
-              target: /beszel_socket
+            - /DATA/AppData/beszel/beszel_data:/beszel_data
+            - /DATA/AppData/beszel/beszel_socket:/beszel_socket
     beszel-agent:
         image: henrygd/beszel-agent:0.18.7-alpine
         container_name: beszel-agent

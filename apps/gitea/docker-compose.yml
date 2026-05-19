@@ -19,17 +19,11 @@ services:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Gitea/icon.png
         network_mode: bridge
         ports:
-            - target: 3000
-              published: "3002"
-              protocol: tcp
-            - target: 22
-              published: "222"
-              protocol: tcp
+            - "3002:3000"
+            - "222:22"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/gitea/data
-              target: /data
+            - /DATA/AppData/gitea/data:/data
 networks:
     default:
         name: gitea_default

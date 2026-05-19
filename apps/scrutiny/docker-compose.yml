@@ -34,22 +34,9 @@ services:
         privileged: true
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/scrutiny/config
-              target: /opt/scrutiny/config
-              bind:
-                create_host_path: true
-            - type: bind
-              source: /DATA/AppData/scrutiny/influxdb
-              target: /opt/scrutiny/influxdb
-              bind:
-                create_host_path: true
-            - type: bind
-              source: /run/udev
-              target: /run/udev
-              read_only: true
-              bind:
-                create_host_path: true
+            - /DATA/AppData/scrutiny/config:/opt/scrutiny/config
+            - /DATA/AppData/scrutiny/influxdb:/opt/scrutiny/influxdb
+            - /run/udev:/run/udev:ro
 networks:
     default:
         name: scrutiny_default

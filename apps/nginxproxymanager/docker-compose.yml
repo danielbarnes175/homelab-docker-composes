@@ -10,24 +10,14 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/NginxProxyManager/icon.png
         network_mode: bridge
-        ports:
-            - target: 80
-              published: "80"
-              protocol: tcp
-            - target: 443
-              published: "443"
-              protocol: tcp
-            - target: 81
-              published: "81"
-              protocol: tcp
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"
         restart: unless-stopped
-        volumes:
-            - type: bind
-              source: /DATA/AppData/nginxproxymanager/data
-              target: /data
-            - type: bind
-              source: /DATA/AppData/nginxproxymanager/etc/letsencrypt
-              target: /etc/letsencrypt
+    volumes:
+      - /DATA/AppData/nginxproxymanager/data:/data
+      - /DATA/AppData/nginxproxymanager/etc/letsencrypt:/etc/letsencrypt
 networks:
     default:
         name: nginxproxymanager_default

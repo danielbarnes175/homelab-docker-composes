@@ -15,24 +15,14 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Portainer/icon.png
         network_mode: bridge
-        ports:
-            - target: 8000
-              published: "8000"
-              protocol: tcp
-            - target: 9000
-              published: "9000"
-              protocol: tcp
-            - target: 9443
-              published: "9443"
-              protocol: tcp
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+      - "9443:9443"
         restart: unless-stopped
-        volumes:
-            - type: bind
-              source: /DATA/AppData/portainer
-              target: /data
-            - type: bind
-              source: /var/run/docker.sock
-              target: /var/run/docker.sock
+    volumes:
+      - /DATA/AppData/portainer:/data
+      - /var/run/docker.sock:/var/run/docker.sock
 networks:
     default:
         name: portainer_default

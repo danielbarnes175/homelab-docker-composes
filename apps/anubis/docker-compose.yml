@@ -30,14 +30,10 @@ services:
             icon: https://github.com/TecharoHQ/anubis/raw/main/web/static/img/happy.webp
         network_mode: bridge
         ports:
-            - target: 1337
-              published: "1337"
-              protocol: tcp
+            - "1337:1337"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/anubis/cfg/
-              target: /data/cfg
+            - /DATA/AppData/anubis/cfg/:/data/cfg
 networks:
     default:
         name: cheerful_belen_default

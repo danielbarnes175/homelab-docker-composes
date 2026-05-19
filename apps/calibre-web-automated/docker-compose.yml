@@ -15,21 +15,13 @@ services:
         hostname: calibre-web-automated
         image: crocodilestick/calibre-web-automated:v4.0.6
         network_mode: bridge
-        ports:
-            - target: 8083
-              published: "8083"
-              protocol: tcp
+    ports:
+      - "8083:8083"
         restart: unless-stopped
-        volumes:
-            - type: bind
-              source: /DATA/AppData/cwa/config
-              target: /config
-            - type: bind
-              source: /DATA/AppData/cwa/ingest
-              target: /cwa-book-ingest
-            - type: bind
-              source: /DATA/AppData/cwa/library
-              target: /calibre-library
+    volumes:
+      - /DATA/AppData/cwa/config:/config
+      - /DATA/AppData/cwa/ingest:/cwa-book-ingest
+      - /DATA/AppData/cwa/library:/calibre-library
 networks:
     default:
         name: calibre_web_automated_default

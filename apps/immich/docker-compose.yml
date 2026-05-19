@@ -23,11 +23,7 @@ services:
             immich_network: null
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/immich/pgdata-16
-              target: /var/lib/postgresql/data
-              bind:
-                create_host_path: true
+            - /DATA/AppData/immich/pgdata-16:/var/lib/postgresql/data
     immich-machine-learning:
         cpu_shares: 90
         command: []
@@ -53,11 +49,7 @@ services:
             immich_network: null
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/immich/model-cache
-              target: /cache
-              bind:
-                create_host_path: true
+            - /DATA/AppData/immich/model-cache:/cache
     immich-server:
         cpu_shares: 90
         command: []
@@ -90,17 +82,10 @@ services:
         networks:
             immich_network: null
         ports:
-            - mode: ingress
-              target: 2283
-              published: "2283"
-              protocol: tcp
+            - "2283:2283"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/immich/upload
-              target: /usr/src/app/upload
-              bind:
-                create_host_path: true
+            - /DATA/AppData/immich/upload:/usr/src/app/upload
     redis:
         cpu_shares: 90
         command: []

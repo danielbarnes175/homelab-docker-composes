@@ -20,20 +20,12 @@ services:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Sonarr/icon.png
         network_mode: bridge
         ports:
-            - target: 8989
-              published: "8989"
-              protocol: tcp
+            - "8989:8989"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/sonarr/config
-              target: /config
-            - type: bind
-              source: /DATA/Media/TV Shows
-              target: /data/tvshows
-            - type: bind
-              source: /DATA/Downloads
-              target: /downloads
+            - /DATA/AppData/sonarr/config:/config
+            - /DATA/Media/TV Shows:/data/tvshows
+            - /DATA/Downloads:/downloads
 networks:
     default:
         name: sonarr_default

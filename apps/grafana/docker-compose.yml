@@ -11,14 +11,10 @@ services:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Grafana/icon.png
         network_mode: bridge
         ports:
-            - target: 3000
-              published: "3003"
-              protocol: tcp
+            - "3003:3000"
         restart: always
         volumes:
-            - type: bind
-              source: /DATA/AppData/grafana/data
-              target: /var/lib/grafana
+            - /DATA/AppData/grafana/data:/var/lib/grafana
 networks:
     default:
         name: grafana_default

@@ -17,17 +17,11 @@ services:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/FreshRSS/icon.png
         network_mode: bridge
         ports:
-            - target: 80
-              published: "8749"
-              protocol: tcp
+            - "8749:80"
         restart: unless-stopped
         volumes:
-            - type: bind
-              source: /DATA/AppData/freshrss/data
-              target: /var/www/FreshRSS/data
-            - type: bind
-              source: /DATA/AppData/freshrss/extensions
-              target: /var/www/FreshRSS/extensions
+            - /DATA/AppData/freshrss/data:/var/www/FreshRSS/data
+            - /DATA/AppData/freshrss/extensions:/var/www/FreshRSS/extensions
         env_file:
             - .env
 networks:
