@@ -4,15 +4,17 @@ services:
         cpu_shares: 90
         command: []
         container_name: immich-postgres
+        env_file:
+        - .env
         deploy:
             resources:
                 limits:
                     memory: "16530800640"
         environment:
             PG_DATA: /var/lib/postgresql/data
-            POSTGRES_DB: immich
-            POSTGRES_PASSWORD: casaos
-            POSTGRES_USER: casaos
+            POSTGRES_DB: ${IMMICH_POSTGRES_DB:-immich}
+            POSTGRES_PASSWORD: ${IMMICH_POSTGRES_PASSWORD}
+            POSTGRES_USER: ${IMMICH_POSTGRES_USER:-casaos}
         hostname: immich-postgres
         image: ghcr.io/immich-app/postgres:16-vectorchord0.3.0-pgvectors0.2.0
         labels:
@@ -30,16 +32,18 @@ services:
         cpu_shares: 90
         command: []
         container_name: immich-machine-learning
+        env_file:
+        - .env
         deploy:
             resources:
                 limits:
                     memory: "16530800640"
         environment:
-            DB_DATABASE_NAME: casaos
+            DB_DATABASE_NAME: ${IMMICH_DB_DATABASE_NAME:-casaos}
             DB_HOSTNAME: immich-postgres
-            DB_PASSWORD: casaos
+            DB_PASSWORD: ${IMMICH_DB_PASSWORD}
             DB_PORT: "5432"
-            DB_USERNAME: casaos
+            DB_USERNAME: ${IMMICH_DB_USERNAME:-casaos}
             REDIS_HOSTNAME: immich-redis
         hostname: immich-machine-learning
         image: ghcr.io/immich-app/immich-machine-learning:v2.7.5
@@ -69,12 +73,14 @@ services:
             resources:
                 limits:
                     memory: "16530800640"
+        env_file:
+        - .env
         environment:
-            DB_DATABASE_NAME: immich
+            DB_DATABASE_NAME: ${IMMICH_DB_DATABASE_NAME:-immich}
             DB_HOSTNAME: immich-postgres
-            DB_PASSWORD: casaos
+            DB_PASSWORD: ${IMMICH_DB_PASSWORD}
             DB_PORT: "5432"
-            DB_USERNAME: casaos
+            DB_USERNAME: ${IMMICH_DB_USERNAME:-casaos}
             IMMICH_MACHINE_LEARNING_URL: http://immich-machine-learning:3003
             REDIS_HOSTNAME: immich-redis
         hostname: immich-server

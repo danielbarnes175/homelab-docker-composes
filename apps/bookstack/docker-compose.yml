@@ -15,12 +15,12 @@ services:
                 limits:
                     memory: "16530800640"
         environment:
-            APP_KEY: base64:3w/hRS2HYVFH5tJqD9AFlyurTh8mBByMKeMRyH9kEEQ=
+            APP_KEY: ${APP_KEY}
             APP_URL: https://wiki.bballdaniel3.com
-            DB_DATABASE: bookstackapp
+            DB_DATABASE: ${DB_DATABASE:-bookstackapp}
             DB_HOST: bookstack-db
-            DB_PASSWORD: a3e8949f-484c-4877-afdb-391f892f9bb6
-            DB_USERNAME: bigbear
+            DB_PASSWORD: ${DB_PASSWORD}
+            DB_USERNAME: ${DB_USERNAME:-bigbear}
         hostname: bookstack
         image: linuxserver/bookstack:26.03.20260315
         labels:
@@ -59,10 +59,10 @@ services:
                 limits:
                     memory: "16530800640"
         environment:
-            MYSQL_DATABASE: bookstackapp
-            MYSQL_PASSWORD: a3e8949f-484c-4877-afdb-391f892f9bb6
-            MYSQL_ROOT_PASSWORD: 793e92b7-58d2-47b9-aae5-b8c7d58bd699
-            MYSQL_USER: bigbear
+            MYSQL_DATABASE: ${MYSQL_DATABASE:-bookstackapp}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+            MYSQL_USER: ${MYSQL_USER:-bigbear}
         hostname: bookstack-db
         image: linuxserver/mariadb:latest
         labels:

@@ -28,6 +28,8 @@ services:
     beszel-agent:
         image: henrygd/beszel-agent:0.18.7-alpine
         container_name: beszel-agent
+    env_file:
+    - .env
         restart: unless-stopped
         network_mode: host
         volumes:
@@ -37,9 +39,9 @@ services:
         - /DATA:/extra-filesystems/sda1__DATA:ro
         environment:
             LISTEN: 45876
-            KEY: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGuj0BK9DBlXhTzRJI1g318fvsZywipgxfQtbhjCBCig'
-            TOKEN: a4e4d6eb-39de-4a2c-ad48-9ea4607c0b99
-            HUB_URL: http://192.168.1.16:8090
+            KEY: ${BESZEL_AGENT_KEY}
+            TOKEN: ${BESZEL_AGENT_TOKEN}
+            HUB_URL: ${BESZEL_HUB_URL}
 networks:
     default:
         name: beszel_default

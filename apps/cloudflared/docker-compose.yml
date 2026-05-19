@@ -12,11 +12,7 @@ services:
         image: wisdomsky/cloudflared-web:2026.5.0
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Cloudflared/icon.png
-        network_mode: host
-        ports:
-            - target: 14333
-              published: "14333"
-              protocol: tcp
+    network_mode: host
         restart: unless-stopped
         volumes:
             - type: bind
