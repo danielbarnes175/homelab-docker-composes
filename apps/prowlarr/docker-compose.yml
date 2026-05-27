@@ -13,7 +13,7 @@ services:
         environment:
             PGID: "1000"
             PUID: "1000"
-            TZ: Europe/London
+            TZ: America/Chicago
         hostname: prowlarr
         image: linuxserver/prowlarr:2.4.0-nightly
         labels:

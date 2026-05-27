@@ -31,8 +31,6 @@ services:
       - /DATA/AppData/jellyfin/config:/config
       - /DATA/Media:/Media
       - /opt/vc/lib:/opt/vc/lib
-      - /DATA/Media/TV Shows:/data/tvshows
-      - /DATA/Media/Movies:/data/movies
       - //media/devmon/sdb2-ata-TOSHIBA_MQ04UBB4/CasaShare/JellyFin:/JellyFin
       - /dev/dri:/dev/dri
 networks:
