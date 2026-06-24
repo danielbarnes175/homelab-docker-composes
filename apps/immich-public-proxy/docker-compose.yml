@@ -15,6 +15,8 @@ services:
         hostname: immich-public-proxy
         image: alangrainger/immich-public-proxy:2.5.0
         network_mode: bridge
+        volumes:
+            - ./config.json:/app/config.json
         ports:
             - target: 3000
               published: "3000"

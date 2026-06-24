@@ -1,0 +1,53 @@
+{
+    "ipp": {
+        "responseHeaders": {
+            "Cache-Control": "public, max-age=2592000",
+            "Access-Control-Allow-Origin": "*"
+        },
+        "downloadOriginalPhoto": true,
+        "downloadedFilename": 0,
+        "allowDownloadAll": 1,
+        "downloadFromImmichConcurrencyLimit": 20,
+        "allowSlugLinks": true,
+        "showHomePage": true,
+        "showMetadata": {
+            "description": {
+                "caption": true,
+                "sidebar": true
+            },
+            "exif": {
+                "dateTimeOriginal": false,
+                "fileName": true,
+                "dimensions": true,
+                "fileSize": true,
+                "make": false,
+                "model": false,
+                "lensModel": false,
+                "exposureTime": false,
+                "iso": false,
+                "fNumber": false,
+                "focalLength": false
+            },
+            "location": {
+                "city": false,
+                "state": false,
+                "country": false,
+                "gps": false
+            }
+        },
+        "customInvalidResponse": false,
+        "gallery": {
+            "singleImage": true,
+            "singleItemAutoOpen": true,
+            "showTitle": true,
+            "showDescription": true,
+            "groupByDate": true
+        },
+        "lightbox": {
+            "showArrows": true,
+            "showDownload": true,
+            "mobileArrows": false,
+            "autoPlayVideos": false
+        }
+    }
+}

@@ -26,7 +26,7 @@ services:
       - "8921:8920"
       - "7359:7359"
       - "1901:1900"
-        restart: unless-stopped
+    restart: unless-stopped
     volumes:
       - /DATA/AppData/jellyfin/config:/config
       - /DATA/Media:/Media
