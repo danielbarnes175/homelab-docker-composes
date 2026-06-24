@@ -13,7 +13,7 @@ services:
             IMMICH_URL: http://192.168.1.16:2283
             PORT: "3000"
         hostname: immich-public-proxy
-        image: alangrainger/immich-public-proxy:1.15.6
+        image: alangrainger/immich-public-proxy:2.5.0
         network_mode: bridge
         ports:
             - target: 3000
