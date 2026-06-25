@@ -1,2 +1,3 @@
 **/.env
+**/mastodon/.env.production
 *.log
