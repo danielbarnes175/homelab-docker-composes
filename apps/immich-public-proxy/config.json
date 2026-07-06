@@ -4,9 +4,9 @@
             "Cache-Control": "public, max-age=2592000",
             "Access-Control-Allow-Origin": "*"
         },
-        "downloadOriginalPhoto": true,
+        "maxDownloadQuality": "original",
         "downloadedFilename": 0,
-        "allowDownloadAll": 1,
+        "allowDownload": 1,
         "downloadFromImmichConcurrencyLimit": 20,
         "allowSlugLinks": true,
         "showHomePage": true,
@@ -41,7 +41,7 @@
             "singleItemAutoOpen": true,
             "showTitle": true,
             "showDescription": true,
-            "groupByDate": true
+            "groupByDate": false
         },
         "lightbox": {
             "showArrows": true,
