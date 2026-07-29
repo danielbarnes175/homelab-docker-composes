@@ -14,7 +14,7 @@ services:
             USER_GID: "1000"
             USER_UID: "1000"
         hostname: gitea
-        image: gitea/gitea:1.27.0
+        image: gitea/gitea:1.27.1
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Gitea/icon.png
         network_mode: bridge

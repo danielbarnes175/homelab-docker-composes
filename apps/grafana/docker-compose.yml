@@ -6,7 +6,7 @@ services:
             resources:
                 reservations:
                     memory: "67108864"
-        image: grafana/grafana:13.1.0
+        image: grafana/grafana:13.1.1
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Grafana/icon.png
         network_mode: bridge
