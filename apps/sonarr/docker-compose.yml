@@ -6,14 +6,12 @@ services:
         container_name: sonarr
         deploy:
             resources:
-                limits:
-                    memory: "16530800640"
                 reservations:
                     memory: "268435456"
         environment:
             PGID: "1000"
             PUID: "1000"
-            TZ: Etc/UTC
+            TZ: America/Chicago
         hostname: sonarr
         image: linuxserver/sonarr:4.0.19
         labels:

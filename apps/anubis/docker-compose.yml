@@ -3,10 +3,6 @@ services:
     anubis:
         cpu_shares: 90
         command: []
-        deploy:
-            resources:
-                limits:
-                    memory: "16537092096"
         environment:
             BIND: :1337
             DIFFICULTY: "4"

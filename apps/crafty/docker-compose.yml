@@ -4,10 +4,6 @@ services:
         cpu_shares: 90
         command: []
         container_name: crafty-container
-        deploy:
-            resources:
-                limits:
-                    memory: "16532897792"
         environment:
             TZ: America/Chicago
         hostname: crafty-container
@@ -435,12 +431,12 @@ services:
               protocol: tcp
             - "8100:8100"
         restart: always
-    volumes:
-      - /DATA/AppData/crafty/backups:/crafty/backups
-      - /DATA/AppData/crafty/logs:/crafty/logs
-      - /DATA/AppData/crafty/servers:/crafty/servers
-      - /DATA/AppData/crafty/config:/crafty/app/config
-      - /DATA/AppData/crafty/import:/crafty/import
+        volumes:
+            - /DATA/AppData/crafty/backups:/crafty/backups
+            - /DATA/AppData/crafty/logs:/crafty/logs
+            - /DATA/AppData/crafty/servers:/crafty/servers
+            - /DATA/AppData/crafty/config:/crafty/app/config
+            - /DATA/AppData/crafty/import:/crafty/import
 networks:
     default:
         name: crafty_default

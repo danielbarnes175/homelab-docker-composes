@@ -4,10 +4,6 @@ services:
         cpu_shares: 90
         command: []
         container_name: calibre-web-automated
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         environment:
             PGID: "1000"
             PUID: "1000"
@@ -15,13 +11,13 @@ services:
         hostname: calibre-web-automated
         image: crocodilestick/calibre-web-automated:v4.0.6
         network_mode: bridge
-    ports:
-      - "8083:8083"
+        ports:
+            - "8083:8083"
         restart: unless-stopped
-    volumes:
-      - /DATA/AppData/cwa/config:/config
-      - /DATA/AppData/cwa/ingest:/cwa-book-ingest
-      - /DATA/AppData/cwa/library:/calibre-library
+        volumes:
+            - /DATA/AppData/cwa/config:/config
+            - /DATA/AppData/cwa/ingest:/cwa-book-ingest
+            - /DATA/AppData/cwa/library:/calibre-library
 networks:
     default:
         name: calibre_web_automated_default

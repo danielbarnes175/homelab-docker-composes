@@ -7,25 +7,25 @@ services:
                 reservations:
                     memory: "67108864"
         environment:
-            PASS: casaos
-            PEERPORT: "51413"
+            PASS: ${PASS:?Transmission password required}
+            PEERPORT: ${PEERPORT:-51413}
             PGID: "1000"
             PUID: "1000"
-            TZ: Europe/London
-            USER: casaos
+            TZ: America/Chicago
+            USER: ${USER:?Transmission username required}
         image: linuxserver/transmission:2021.11.18
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmission/icon.png
         network_mode: bridge
-    ports:
-      - "9091:9091"
-      - "51413:51413/tcp"
-      - "51413:51413/udp"
+        ports:
+            - "9091:9091"
+            - "51413:51413/tcp"
+            - "51413:51413/udp"
         restart: unless-stopped
-    volumes:
-      - /DATA/AppData/transmission/config:/config
-      - /DATA/Downloads:/downloads
-      - /DATA/Downloads/watch:/watch
+        volumes:
+            - /DATA/AppData/transmission/config:/config
+            - /DATA/Downloads:/downloads
+            - /DATA/Downloads/watch:/watch
 networks:
     default:
         name: transmission_default

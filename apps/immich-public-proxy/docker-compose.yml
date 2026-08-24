@@ -4,10 +4,6 @@ services:
         cpu_shares: 90
         command: []
         container_name: immich-public-proxy
-        deploy:
-            resources:
-                limits:
-                    memory: "16532897792"
         environment:
             CACHE_AGE: "2592000"
             IMMICH_URL: http://192.168.1.16:2283

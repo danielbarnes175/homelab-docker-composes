@@ -4,13 +4,9 @@ services:
         cpu_shares: 90
         command: []
         container_name: freshrss
-        deploy:
-            resources:
-                limits:
-                    memory: "16537092096"
         environment:
             CRON_MIN: 1,31
-            TZ: ""
+            TZ: America/Chicago
         hostname: freshrss
         image: freshrss/freshrss:1.29.1
         labels:

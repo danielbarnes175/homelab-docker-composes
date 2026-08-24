@@ -10,10 +10,6 @@ services:
             bookstack-db:
                 condition: service_started
                 required: true
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         environment:
             APP_KEY: ${APP_KEY}
             APP_URL: https://wiki.bballdaniel3.com
@@ -47,10 +43,6 @@ services:
         cpu_shares: 90
         command: []
         container_name: bookstack-db
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         environment:
             MYSQL_DATABASE: ${MYSQL_DATABASE:-bookstackapp}
             MYSQL_PASSWORD: ${MYSQL_PASSWORD}

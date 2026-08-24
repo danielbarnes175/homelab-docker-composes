@@ -4,15 +4,11 @@ services:
         cpu_shares: 90
         command: []
         container_name: cloudflared
-        deploy:
-            resources:
-                limits:
-                    memory: "16532897792"
         hostname: cloudflared
         image: wisdomsky/cloudflared-web:2026.5.0
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Cloudflared/icon.png
-    network_mode: host
+        network_mode: host
         restart: unless-stopped
         volumes:
             - /DATA/AppData/casaos-cloudflared/config:/config

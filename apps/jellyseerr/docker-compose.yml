@@ -4,10 +4,6 @@ services:
         cpu_shares: 90
         command: []
         container_name: jellyseerr
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         environment:
             LOG_LEVEL: debug
             TZ: America/Chicago

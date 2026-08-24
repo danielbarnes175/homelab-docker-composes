@@ -6,14 +6,12 @@ services:
         container_name: radarr
         deploy:
             resources:
-                limits:
-                    memory: "16530800640"
                 reservations:
                     memory: "268435456"
         environment:
             PGID: "1000"
             PUID: "1000"
-            TZ: Etc/UTC
+            TZ: America/Chicago
         hostname: radarr
         image: linuxserver/radarr:6.4.0-develop
         labels:

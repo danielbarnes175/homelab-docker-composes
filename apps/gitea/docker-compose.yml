@@ -6,8 +6,6 @@ services:
         container_name: gitea
         deploy:
             resources:
-                limits:
-                    memory: "16537092096"
                 reservations:
                     memory: "268435456"
         environment:

@@ -6,8 +6,6 @@ services:
         container_name: uptimekuma
         deploy:
             resources:
-                limits:
-                    memory: "16532897792"
                 reservations:
                     memory: "134217728"
         hostname: uptimekuma

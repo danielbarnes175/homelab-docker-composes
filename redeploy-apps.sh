@@ -74,7 +74,7 @@ deploy_one() {
 
   if ! "${dc_cmd[@]}" config; then
     echo "    [$appdir] Config validation failed"
-    echo "SKIP:$appdir" >"$tmp_dir/$appdir.result"
+    echo "FAIL:$appdir" >"$tmp_dir/$appdir.result"
     return
   fi
 
@@ -127,4 +127,5 @@ if [ "$fail_count" -gt 0 ]; then
   for app in "${failed_apps[@]}"; do
     echo "  - $app"
   done
+  exit 1
 fi

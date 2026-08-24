@@ -6,8 +6,6 @@ services:
         container_name: portainer
         deploy:
             resources:
-                limits:
-                    memory: "16530800640"
                 reservations:
                     memory: "33554432"
         hostname: portainer
@@ -15,14 +13,14 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Portainer/icon.png
         network_mode: bridge
-    ports:
-      - "8000:8000"
-      - "9000:9000"
-      - "9443:9443"
+        ports:
+            - "8000:8000"
+            - "9000:9000"
+            - "9443:9443"
         restart: unless-stopped
-    volumes:
-      - /DATA/AppData/portainer:/data
-      - /var/run/docker.sock:/var/run/docker.sock
+        volumes:
+            - /DATA/AppData/portainer:/data
+            - /var/run/docker.sock:/var/run/docker.sock
 networks:
     default:
         name: portainer_default

@@ -6,8 +6,6 @@ services:
         container_name: prowlarr
         deploy:
             resources:
-                limits:
-                    memory: "16530800640"
                 reservations:
                     memory: "67108864"
         environment:

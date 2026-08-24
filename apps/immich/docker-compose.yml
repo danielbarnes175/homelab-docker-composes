@@ -6,10 +6,6 @@ services:
         container_name: immich-postgres
         env_file:
         - .env
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         environment:
             PG_DATA: /var/lib/postgresql/data
             POSTGRES_DB: ${IMMICH_POSTGRES_DB:-immich}
@@ -30,10 +26,6 @@ services:
         container_name: immich-machine-learning
         env_file:
         - .env
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         environment:
             DB_DATABASE_NAME: ${IMMICH_DB_DATABASE_NAME:-casaos}
             DB_HOSTNAME: immich-postgres
@@ -61,10 +53,6 @@ services:
             redis:
                 condition: service_started
                 required: true
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         env_file:
         - .env
         environment:
@@ -90,10 +78,6 @@ services:
         cpu_shares: 90
         command: []
         container_name: immich-redis
-        deploy:
-            resources:
-                limits:
-                    memory: "16530800640"
         hostname: immich-redis
         image: redis:latest
         labels:

@@ -6,8 +6,6 @@ services:
         container_name: bazarr
         deploy:
             resources:
-                limits:
-                    memory: "16530800640"
                 reservations:
                     memory: "67108864"
         environment:
@@ -19,14 +17,14 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Bazarr/icon.png
         network_mode: bridge
-    ports:
-      - "6767:6767"
+        ports:
+            - "6767:6767"
         restart: unless-stopped
-    volumes:
-      - /DATA/Media/Movies:/movies
-      - /DATA/Media/TV Shows:/tv
-      - /DATA/AppData/bazarr/config:/config
-      - /DATA/Downloads:/downloads
+        volumes:
+            - /DATA/Media/Movies:/movies
+            - /DATA/Media/TV Shows:/tv
+            - /DATA/AppData/bazarr/config:/config
+            - /DATA/Downloads:/downloads
 networks:
     default:
         name: bazarr_default
