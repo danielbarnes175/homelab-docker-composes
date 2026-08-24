@@ -83,10 +83,9 @@ deploy_one() {
     dc_cmd+=("--env-file" "$app_env")
   fi
 
-  # Explicit app selection also enables profile-gated, on-demand services.
-  if [ -n "$ONLY_APP" ]; then
-    dc_cmd+=(--profile "*")
-  fi
+  # Deploy unprofiled services and services explicitly marked as enabled.
+  # Services marked only as disabled remain excluded, even with ONLY_APP.
+  dc_cmd+=(--profile enabled)
 
   if ! "${dc_cmd[@]}" config --quiet; then
     echo "    [$appdir] Config validation failed"
@@ -95,7 +94,7 @@ deploy_one() {
   fi
 
   if [ -z "$("${dc_cmd[@]}" config --services)" ]; then
-    echo "    [$appdir] Disabled (use ONLY_APP=$appdir to deploy)"
+    echo "    [$appdir] Disabled (change its profile to enabled to deploy)"
     echo "DISABLED:$appdir" >"$tmp_dir/$appdir.result"
     return
   fi
