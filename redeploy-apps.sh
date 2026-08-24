@@ -42,9 +42,13 @@ echo "Parallelism: $MAX_PARALLEL"
 [ -n "$ONLY_APP" ] && echo "Filtering to ONLY_APP=$ONLY_APP"
 echo
 
-ok_count=0
-fail_count=0
+updated_count=0
+unchanged_count=0
+disabled_count=0
 skip_count=0
+fail_count=0
+updated_apps=()
+disabled_apps=()
 failed_apps=()
 
 tmp_dir="$(mktemp -d)"
@@ -64,10 +68,17 @@ deploy_one() {
   abs_compose="$(readlink -f "$compose" || echo "$compose")"
   compose_dir="$(dirname "$abs_compose")"
   app_env="$compose_dir/.env"
+  local -a docker_cmd
+  if [ -n "$RUN" ]; then
+    docker_cmd=("$RUN" docker)
+  else
+    docker_cmd=(docker)
+  fi
+
+  dc_cmd=("${docker_cmd[@]}" compose -f "$abs_compose")
 
   echo "──> [$appdir] Starting"
 
-  dc_cmd=("$RUN" docker compose -f "$abs_compose")
   if [ -f "$app_env" ]; then
     dc_cmd+=("--env-file" "$app_env")
   fi
@@ -85,9 +96,18 @@ deploy_one() {
 
   if [ -z "$("${dc_cmd[@]}" config --services)" ]; then
     echo "    [$appdir] Disabled (use ONLY_APP=$appdir to deploy)"
-    echo "SKIP:$appdir" >"$tmp_dir/$appdir.result"
+    echo "DISABLED:$appdir" >"$tmp_dir/$appdir.result"
     return
   fi
+
+  local before_images after_images image image_id
+  before_images="$tmp_dir/$appdir.images.before"
+  after_images="$tmp_dir/$appdir.images.after"
+
+  while IFS= read -r image; do
+    image_id="$("${docker_cmd[@]}" image inspect --format "{{.Id}}" "$image" 2>/dev/null || printf MISSING)"
+    printf "%s=%s\n" "$image" "$image_id"
+  done < <("${dc_cmd[@]}" config --images | sort -u) >"$before_images"
 
   if ! "${dc_cmd[@]}" pull; then
     echo "    [$appdir] Image pull failed"
@@ -95,9 +115,19 @@ deploy_one() {
     return
   fi
 
+  while IFS= read -r image; do
+    image_id="$("${docker_cmd[@]}" image inspect --format "{{.Id}}" "$image" 2>/dev/null || printf MISSING)"
+    printf "%s=%s\n" "$image" "$image_id"
+  done < <("${dc_cmd[@]}" config --images | sort -u) >"$after_images"
+
+  image_state=UNCHANGED
+  if ! cmp -s "$before_images" "$after_images"; then
+    image_state=UPDATED
+  fi
+
   if "${dc_cmd[@]}" up -d --remove-orphans; then
-    echo "    [$appdir] OK"
-    echo "OK:$appdir" >"$tmp_dir/$appdir.result"
+    echo "    [$appdir] $image_state"
+    echo "$image_state:$appdir" >"$tmp_dir/$appdir.result"
   else
     echo "    [$appdir] Deploy failed"
     echo "FAIL:$appdir" >"$tmp_dir/$appdir.result"
@@ -116,8 +146,16 @@ for f in "$tmp_dir"/*.result; do
   result="$(cat "$f")"
 
   case "$result" in
-    OK:*)
-      ok_count=$((ok_count+1))
+    UPDATED:*)
+      updated_count=$((updated_count+1))
+      updated_apps+=("${result#UPDATED:}")
+      ;;
+    UNCHANGED:*)
+      unchanged_count=$((unchanged_count+1))
+      ;;
+    DISABLED:*)
+      disabled_count=$((disabled_count+1))
+      disabled_apps+=("${result#DISABLED:}")
       ;;
     SKIP:*)
       skip_count=$((skip_count+1))
@@ -130,7 +168,23 @@ for f in "$tmp_dir"/*.result; do
 done
 
 echo
-echo "Summary: ok=$ok_count skipped=$skip_count failed=$fail_count"
+echo "Summary: updated=$updated_count unchanged=$unchanged_count disabled=$disabled_count skipped=$skip_count failed=$fail_count"
+
+if [ "$updated_count" -gt 0 ]; then
+  echo
+  echo "Updated images:"
+  for app in "${updated_apps[@]}"; do
+    echo "  - $app"
+  done
+fi
+
+if [ "$disabled_count" -gt 0 ]; then
+  echo
+  echo "Disabled apps:"
+  for app in "${disabled_apps[@]}"; do
+    echo "  - $app"
+  done
+fi
 
 if [ "$fail_count" -gt 0 ]; then
   echo
