@@ -21,7 +21,7 @@ services:
             interval: 5s
             retries: 5
             start_period: 500ms
-        image: ghcr.io/techarohq/anubis:latest
+        image: ghcr.io/techarohq/anubis:v1.27.0
         labels:
             icon: https://github.com/TecharoHQ/anubis/raw/main/web/static/img/happy.webp
         network_mode: bridge
