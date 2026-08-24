@@ -6,7 +6,7 @@ services:
             resources:
                 reservations:
                     memory: "134217728"
-        image: jc21/nginx-proxy-manager:2.14.0
+        image: jc21/nginx-proxy-manager:2.15.1
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/NginxProxyManager/icon.png
         network_mode: bridge
