@@ -1,6 +1,8 @@
 name: crafty
 services:
     crafty:
+        profiles:
+            - disabled
         cpu_shares: 90
         command: []
         container_name: crafty-container

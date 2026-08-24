@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":automergeMinor",
     ":semanticCommits"
   ],
   "timezone": "America/Chicago",
@@ -19,8 +18,7 @@
         "docker-compose"
       ],
       "groupName": "container image updates",
-      "automerge": true,
-      "automergeType": "branch"
+      "automerge": false
     }
   ]
 }

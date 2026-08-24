@@ -1,5 +1,7 @@
 services:
   7dtdserver:
+    profiles:
+      - disabled
     image: vinanrra/7dtd-server
     container_name: 7dtdserver
     environment:
