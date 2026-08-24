@@ -6,6 +6,11 @@ MAX_PARALLEL=${MAX_PARALLEL:-10}   # number of apps deployed in parallel
 ONLY_APP=${ONLY_APP:-}            # e.g. ONLY_APP=bazarr
 # ----------------------
 
+if ! [[ "$MAX_PARALLEL" =~ ^[1-9][0-9]*$ ]]; then
+  echo "ERROR: MAX_PARALLEL must be a positive integer (received: $MAX_PARALLEL)"
+  exit 2
+fi
+
 # Find repo root
 if git_root=$(git rev-parse --show-toplevel 2>/dev/null); then
   REPO_ROOT="$git_root"
@@ -21,18 +26,34 @@ if [ ! -d "$APPS_DIR" ]; then
   exit 1
 fi
 
-# sudo decision
-if [ "${EUID:-$(id -u)}" -ne 0 ]; then
-  RUN="sudo"
-else
-  RUN=""
-fi
-
 mapfile -t compose_files < <(find "$APPS_DIR" -type f -name 'docker-compose.yml' | sort)
 
 if [ ${#compose_files[@]} -eq 0 ]; then
   echo "No docker-compose.yml files found"
   exit 0
+fi
+
+if [ -n "$ONLY_APP" ]; then
+  app_found=false
+  for compose in "${compose_files[@]}"; do
+    if [ "$(basename "$(dirname "$compose")")" = "$ONLY_APP" ]; then
+      app_found=true
+      break
+    fi
+  done
+
+  if [ "$app_found" = false ]; then
+    echo "ERROR: app not found: $ONLY_APP"
+    exit 2
+  fi
+fi
+
+# Authenticate sudo once before parallel Docker workers start.
+if [ "${EUID:-$(id -u)}" -ne 0 ]; then
+  RUN="sudo"
+  sudo -v
+else
+  RUN=""
 fi
 
 echo "Repo root: $REPO_ROOT"
@@ -141,7 +162,6 @@ printf "%s\n" "${compose_files[@]}" |
 
 # Collect results
 for f in "$tmp_dir"/*.result; do
-  status="${f##*/}"
   result="$(cat "$f")"
 
   case "$result" in
