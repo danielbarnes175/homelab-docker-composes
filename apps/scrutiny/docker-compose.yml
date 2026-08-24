@@ -17,7 +17,7 @@ services:
             interval: 1m30s
             retries: 3
             start_period: 40s
-        image: ghcr.io/analogj/scrutiny:v0.9.2-omnibus
+        image: ghcr.io/analogj/scrutiny:v0.9.3-omnibus
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/scrutiny.png
         networks:
