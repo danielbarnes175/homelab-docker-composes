@@ -12,7 +12,7 @@ services:
                 required: true
         environment:
             APP_KEY: ${APP_KEY}
-            APP_URL: https://wiki.bballdaniel3.com
+            APP_URL: ${APP_URL:?BookStack URL required}
             DB_DATABASE: ${DB_DATABASE:-bookstackapp}
             DB_HOST: bookstack-db
             DB_PASSWORD: ${DB_PASSWORD}
@@ -28,15 +28,6 @@ services:
         restart: unless-stopped
         volumes:
             - /DATA/AppData/bookstack/config:/config
-        x-casaos:
-            ports:
-                - container: "80"
-                  description:
-                    en_us: 'Container Port: 80'
-            volumes:
-                - container: /config
-                  description:
-                    en_us: 'Container Path: /config'
     bookstack-db:
         env_file:
         - .env

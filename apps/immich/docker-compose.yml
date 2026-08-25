@@ -27,7 +27,7 @@ services:
         env_file:
         - .env
         environment:
-            DB_DATABASE_NAME: ${IMMICH_DB_DATABASE_NAME:-casaos}
+            DB_DATABASE_NAME: ${IMMICH_DB_DATABASE_NAME:-immich}
             DB_HOSTNAME: immich-postgres
             DB_PASSWORD: ${IMMICH_DB_PASSWORD}
             DB_PORT: "5432"
