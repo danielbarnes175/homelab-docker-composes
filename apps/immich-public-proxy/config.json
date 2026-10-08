@@ -48,6 +48,7 @@
             "showDownload": true,
             "mobileArrows": false,
             "autoPlayVideos": false
-        }
+        },
+        "uploadUrl": "https://upload.bballdaniel3.com"
     }
 }

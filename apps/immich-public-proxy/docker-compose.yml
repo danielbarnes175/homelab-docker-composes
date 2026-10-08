@@ -6,18 +6,42 @@ services:
         container_name: immich-public-proxy
         environment:
             CACHE_AGE: "2592000"
-            IMMICH_URL: http://192.168.20.16:2283
+            IMMICH_URL: https://photos.lan.bballdaniel3.com
+            PUBLIC_BASE_URL: https://photoshare.bballdaniel3.com
             PORT: "3000"
         hostname: immich-public-proxy
-        image: alangrainger/immich-public-proxy:3.4.1
+        image: alangrainger/immich-public-proxy:4.0.0
         network_mode: bridge
         volumes:
             - ./config.json:/app/config.json
         ports:
-            - target: 3000
-              published: "3000"
-              protocol: tcp
+            - "3000:3000"
+        read_only: true
+        cap_drop:
+            - ALL
+        security_opt:
+            - no-new-privileges
         restart: always
-networks:
-    default:
-        name: immich_public_proxy_default
+        healthcheck:
+            test: curl -sf -m 4 http://localhost:3000/healthcheck -o /dev/null || exit 1
+            start_period: 10s
+            timeout: 5s
+    ipp-upload:
+        image: alangrainger/immich-public-proxy-upload:latest
+        container_name: ipp-upload
+        network_mode: bridge
+        restart: always
+        ports:
+            - "3001:3000"
+        read_only: true
+        cap_drop:
+            - ALL
+        security_opt:
+            - no-new-privileges
+        environment:
+            IMMICH_URL: https://photos.lan.bballdaniel3.com
+            PUBLIC_BASE_URL: https://photoshare.bballdaniel3.com
+        healthcheck:
+            test: curl -sf -m 4 http://localhost:3000/healthcheck -o /dev/null || exit 1
+            start_period: 10s
+            timeout: 5s
