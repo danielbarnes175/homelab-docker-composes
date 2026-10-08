@@ -9,7 +9,7 @@ services:
                 reservations:
                     memory: "33554432"
         hostname: portainer
-        image: portainer/portainer-ce:2.44.0
+        image: portainer/portainer-ce:2.45.2
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Portainer/icon.png
         network_mode: bridge
