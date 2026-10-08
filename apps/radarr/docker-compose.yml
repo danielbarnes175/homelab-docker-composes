@@ -13,7 +13,7 @@ services:
             PUID: "1000"
             TZ: America/Chicago
         hostname: radarr
-        image: linuxserver/radarr:6.4.2-develop
+        image: linuxserver/radarr:6.4.4-develop
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Radarr/icon.png
         network_mode: bridge

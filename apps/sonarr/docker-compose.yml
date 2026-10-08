@@ -13,7 +13,7 @@ services:
             PUID: "1000"
             TZ: America/Chicago
         hostname: sonarr
-        image: linuxserver/sonarr:4.0.19
+        image: linuxserver/sonarr:4.0.20
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Sonarr/icon.png
         network_mode: bridge

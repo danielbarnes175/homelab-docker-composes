@@ -5,7 +5,7 @@ services:
         command: []
         container_name: beszel
         hostname: beszel
-        image: henrygd/beszel:0.18.8
+        image: henrygd/beszel:0.21.0
         labels:
             icon: https://icon.casaos.io/main/all/beszel.png
         network_mode: bridge
@@ -16,7 +16,7 @@ services:
             - /DATA/AppData/beszel/beszel_data:/beszel_data
             - /DATA/AppData/beszel/beszel_socket:/beszel_socket
     beszel-agent:
-        image: henrygd/beszel-agent:0.18.8-alpine
+        image: henrygd/beszel-agent:0.21.0-alpine
         container_name: beszel-agent
         env_file:
             - .env
