@@ -6,12 +6,15 @@ services:
         container_name: immich-public-proxy
         environment:
             CACHE_AGE: "2592000"
-            IMMICH_URL: https://photos.lan.bballdaniel3.com
+            IMMICH_URL: http://192.168.20.16:2283
             PUBLIC_BASE_URL: https://photoshare.bballdaniel3.com
             PORT: "3000"
         hostname: immich-public-proxy
         image: alangrainger/immich-public-proxy:4.0.0
         network_mode: bridge
+        sysctls:
+            - net.ipv6.conf.all.disable_ipv6=1
+            - net.ipv6.conf.default.disable_ipv6=1
         volumes:
             - ./config.json:/app/config.json
         ports:
@@ -39,7 +42,7 @@ services:
         security_opt:
             - no-new-privileges
         environment:
-            IMMICH_URL: https://photos.lan.bballdaniel3.com
+            IMMICH_URL: http://192.168.20.16:2283
             PUBLIC_BASE_URL: https://photoshare.bballdaniel3.com
         healthcheck:
             test: curl -sf -m 4 http://localhost:3000/healthcheck -o /dev/null || exit 1
