@@ -1,14 +1,22 @@
 name: cloudflared
 services:
-    cloudflared:
-        cpu_shares: 90
-        command: []
-        container_name: cloudflared
-        hostname: cloudflared
-        image: wisdomsky/cloudflared-web:2026.10.0
-        labels:
-            icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Cloudflared/icon.png
-        network_mode: host
-        restart: unless-stopped
-        volumes:
-            - /DATA/AppData/casaos-cloudflared/config:/config
+  cloudflared:
+    cpu_shares: 90
+    command: []
+    container_name: cloudflared
+    hostname: cloudflared
+    image: wisdomsky/cloudflared-web:2026.10.0
+    labels:
+      icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Cloudflared/icon.png
+    restart: unless-stopped
+    volumes:
+      - /DATA/AppData/casaos-cloudflared/config:/config
+    networks:
+      cloudflared_direct:
+        ipv4_address: 10.250.240.2
+networks:
+  cloudflared_direct:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.250.240.0/24

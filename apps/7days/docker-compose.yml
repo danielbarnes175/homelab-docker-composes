@@ -50,3 +50,10 @@ services:
         hard: "10240"
 
     restart: unless-stopped # INFO - NEVER USE WITH START_MODE=4 or START_MODE=0
+networks:
+  default:
+    name: 7days_default
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.252.0.0/24

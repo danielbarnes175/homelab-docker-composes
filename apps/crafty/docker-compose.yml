@@ -440,5 +440,9 @@ services:
             - /DATA/AppData/crafty/config:/crafty/app/config
             - /DATA/AppData/crafty/import:/crafty/import
 networks:
-    default:
-        name: crafty_default
+  default:
+    name: crafty_default
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.251.0.0/24
