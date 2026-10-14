@@ -14,6 +14,8 @@ services:
     networks:
       cloudflared_direct:
         ipv4_address: 10.250.240.2
+    ports:
+      - "192.168.20.16:14333:14333"
 networks:
   cloudflared_direct:
     driver: bridge
