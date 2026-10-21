@@ -9,7 +9,7 @@ services:
                 reservations:
                     memory: "134217728"
         hostname: uptimekuma
-        image: louislam/uptime-kuma:2.5.5
+        image: louislam/uptime-kuma:2.5.6
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/UptimeKuma/icon.png
         network_mode: bridge
