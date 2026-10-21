@@ -21,10 +21,9 @@ services:
             - "6767:6767"
         restart: unless-stopped
         volumes:
-            - /DATA/Media/Movies:/movies
-            - /DATA/Media/TV Shows:/tv
+            - /DATA/Torrents/media/movies:/movies
+            - /DATA/Torrents/media/tv:/tv
             - /DATA/AppData/bazarr/config:/config
-            - /DATA/Downloads:/downloads
 networks:
     default:
         name: bazarr_default

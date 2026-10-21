@@ -22,8 +22,7 @@ services:
         restart: unless-stopped
         volumes:
             - /DATA/AppData/sonarr/config:/config
-            - /DATA/Media/TV Shows:/data/tvshows
-            - /DATA/Downloads:/downloads
+            - /DATA/Torrents:/data
 networks:
     default:
         name: sonarr_default

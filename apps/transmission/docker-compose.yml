@@ -13,7 +13,7 @@ services:
             PUID: "1000"
             TZ: America/Chicago
             USER: ${USER:?Transmission username required}
-        image: linuxserver/transmission:2021.11.18
+        image: linuxserver/transmission:4.1.3
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmission/icon.png
         network_mode: bridge
@@ -24,8 +24,8 @@ services:
         restart: unless-stopped
         volumes:
             - /DATA/AppData/transmission/config:/config
-            - /DATA/Downloads:/downloads
-            - /DATA/Downloads/watch:/watch
+            - /DATA/Torrents/downloads:/data/downloads
+            - /DATA/Torrents/downloads/watch:/watch
 networks:
     default:
         name: transmission_default
