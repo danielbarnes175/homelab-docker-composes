@@ -1,6 +1,8 @@
 name: grafana
 services:
     grafana:
+        profiles:
+        - disabled
         container_name: grafana
         deploy:
             resources:
