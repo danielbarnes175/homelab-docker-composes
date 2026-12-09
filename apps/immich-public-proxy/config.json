@@ -49,6 +49,10 @@
             "mobileArrows": false,
             "autoPlayVideos": false
         },
+        "upload": {
+            "maxFileSize": 2048,
+            "chunkSize": 50
+        },
         "uploadUrl": "https://upload.bballdaniel3.com"
     }
 }
