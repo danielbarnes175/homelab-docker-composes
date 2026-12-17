@@ -17,8 +17,24 @@
       "matchManagers": [
         "docker-compose"
       ],
-      "groupName": "container image updates",
-      "automerge": false
+      "groupName": "container image updates"
+    },
+    {
+      "matchManagers": ["docker-compose"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch container image updates"
+    },
+    {
+      "matchManagers": ["docker-compose"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "major container image updates"
+    },
+    {
+      "description": "PostgreSQL major upgrades require a manual database migration",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres", "**/postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }
