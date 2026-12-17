@@ -1,3 +1,12 @@
 **/.env
 **/mastodon/.env.production
 *.log
+.env.*
+!.env.example
+*.bak
+*.db
+*.sqlite*
+*.key
+*.pem
+.last_deploy_commit
+/apps/beszel/beszel_agent_data/
