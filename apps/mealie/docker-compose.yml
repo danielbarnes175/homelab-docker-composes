@@ -2,7 +2,7 @@ name: mealie
 services:
     app:
         container_name: mealie
-        image: hkotel/mealie:v3.32.0
+        image: hkotel/mealie:v3.33.0
         labels:
             icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/mealie.png
         networks:

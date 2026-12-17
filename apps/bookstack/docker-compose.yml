@@ -18,7 +18,7 @@ services:
             DB_PASSWORD: ${DB_PASSWORD}
             DB_USERNAME: ${DB_USERNAME:-bigbear}
         hostname: bookstack
-        image: linuxserver/bookstack:26.12.20261208
+        image: linuxserver/bookstack:26.12.20261215
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bookstack.png
         networks:

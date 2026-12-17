@@ -13,7 +13,7 @@ services:
             PUID: "1000"
             TZ: America/Chicago
             USER: ${USER:?Transmission username required}
-        image: linuxserver/transmission:4.1.4
+        image: linuxserver/transmission:4.1.5
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmission/icon.png
         network_mode: bridge
