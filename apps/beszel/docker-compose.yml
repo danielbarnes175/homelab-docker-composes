@@ -27,6 +27,12 @@ services:
             - /DATA/AppData/beszel/beszel_agent_data:/var/lib/beszel-agent
         # monitor other disks / partitions by mounting a folder in /extra-filesystems
             - /DATA:/extra-filesystems/sda1__DATA:ro
+            - type: volume
+              source: backup-usb
+              target: /extra-filesystems/sdb2__4TBDRIVE
+              read_only: true
+              volume:
+                  nocopy: true
         environment:
             LISTEN: 45876
             KEY: ${BESZEL_AGENT_KEY}
@@ -35,3 +41,7 @@ services:
 networks:
     default:
         name: beszel_default
+volumes:
+    backup-usb:
+        external: true
+        name: backrest_toshiba

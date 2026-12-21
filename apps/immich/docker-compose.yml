@@ -7,19 +7,19 @@ services:
         env_file:
         - .env
         environment:
-            PG_DATA: /var/lib/postgresql/data
+            POSTGRES_INITDB_ARGS: "--data-checksums"
             POSTGRES_DB: ${IMMICH_POSTGRES_DB:-immich}
             POSTGRES_PASSWORD: ${IMMICH_POSTGRES_PASSWORD}
             POSTGRES_USER: ${IMMICH_POSTGRES_USER:-casaos}
         hostname: immich-postgres
-        image: ghcr.io/immich-app/postgres:16-vectorchord0.3.0-pgvectors0.2.0
+        image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
         labels:
             icon: https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png
         networks:
             immich_network: null
         restart: unless-stopped
         volumes:
-            - /DATA/AppData/immich/pgdata-16:/var/lib/postgresql/data
+            - /DATA/AppData/immich/pgdata-19:/var/lib/postgresql/data
     immich-machine-learning:
         cpu_shares: 90
         command: []
@@ -61,7 +61,7 @@ services:
             DB_PASSWORD: ${IMMICH_DB_PASSWORD}
             DB_PORT: "5432"
             DB_USERNAME: ${IMMICH_DB_USERNAME:-casaos}
-            IMMICH_MACHINE_LEARNING_URL: http://immich-machine-learning:3003
+            IMMICH_MEDIA_LOCATION: /usr/src/app/upload
             REDIS_HOSTNAME: immich-redis
         hostname: immich-server
         image: ghcr.io/immich-app/immich-server:v4.0.0
@@ -74,6 +74,7 @@ services:
         restart: unless-stopped
         volumes:
             - /DATA/AppData/immich/upload:/usr/src/app/upload
+            - /DATA/AppData/immich/server-cache:/cache
     redis:
         cpu_shares: 90
         command: []

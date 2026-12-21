@@ -10,8 +10,13 @@ services:
       - /DATA/AppData/backrest/cache:/cache
       - ./backrest/tmp:/tmp
       - /DATA/AppData/backrest/rclone:/root/.config/rclone # Mount for rclone config (needed when using rclone remotes)
-      - /media/devhome/4TBDRIVE:/4TBDRIVE  # Mount local paths to backup
+      - type: volume
+        source: backup-usb
+        target: /4TBDRIVE
+        volume:
+          nocopy: true
       - /DATA:/casaos
+      - /home/tassadar/homelab-docker-composes:/homelab:ro
       # - /path/to/local/repos:/repos     # Mount local repos (optional for remote storage)
     environment:
       - BACKREST_DATA=/data
@@ -22,3 +27,9 @@ services:
     ports:
       - "9898:9898"
     restart: unless-stopped
+
+volumes:
+  # UUID-backed volume shared with Beszel. See README.md for provisioning.
+  backup-usb:
+    external: true
+    name: backrest_toshiba
