@@ -13,6 +13,8 @@ services:
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/UptimeKuma/icon.png
         network_mode: bridge
+        dns:
+            - 192.168.20.1
         ports:
             - "3456:3001"
         restart: unless-stopped
