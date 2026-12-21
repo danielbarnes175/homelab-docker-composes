@@ -1,5 +1,7 @@
 services:
   backend:
+    profiles:
+      - disabled
     image: ghcr.io/pouzor/homelable-backend:latest
     restart: unless-stopped
     env_file:
@@ -15,6 +17,8 @@ services:
       - NET_RAW
 
   frontend:
+    profiles:
+      - disabled
     image: ghcr.io/pouzor/homelable-frontend:latest
     restart: unless-stopped
     ports:
@@ -25,6 +29,8 @@ services:
       - homelable
 
   mcp:
+    profiles:
+      - disabled
     image: ghcr.io/pouzor/homelable-mcp:latest
     restart: unless-stopped
     ports:
