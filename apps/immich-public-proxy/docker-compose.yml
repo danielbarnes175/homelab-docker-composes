@@ -10,7 +10,7 @@ services:
             PUBLIC_BASE_URL: https://photoshare.bballdaniel3.com
             PORT: "3000"
         hostname: immich-public-proxy
-        image: alangrainger/immich-public-proxy:4.2.0
+        image: alangrainger/immich-public-proxy:4.3.1
         network_mode: bridge
         sysctls:
             - net.ipv6.conf.all.disable_ipv6=1
