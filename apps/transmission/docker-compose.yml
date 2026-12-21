@@ -25,6 +25,8 @@ services:
         volumes:
             - /DATA/AppData/transmission/config:/config
             - /DATA/Torrents/downloads:/data/downloads
+            - /DATA/Torrents/downloads/general:/data/general
+            - /DATA/Torrents/downloads/hoard:/data/hoard
             - /DATA/Torrents/downloads/watch:/watch
 networks:
     default:
