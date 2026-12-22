@@ -5,7 +5,7 @@ services:
     command: []
     container_name: cloudflared
     hostname: cloudflared
-    image: wisdomsky/cloudflared-web:2026.12.1
+    image: wisdomsky/cloudflared-web:2026.12.2
     labels:
       icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Cloudflared/icon.png
     restart: unless-stopped
