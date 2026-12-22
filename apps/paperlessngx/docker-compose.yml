@@ -28,7 +28,7 @@ services:
     volumes:
       - redisdata:/data
   webserver:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
     restart: unless-stopped
     depends_on:
       - broker
