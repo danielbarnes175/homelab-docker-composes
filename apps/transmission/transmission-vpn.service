@@ -1,0 +1,14 @@
+[Unit]
+Description=Load Transmission VPN firewall before Docker restores containers
+After=nftables.service
+Before=docker.service
+
+[Service]
+Type=oneshot
+RuntimeDirectory=transmission-vpn
+ExecStart=/usr/sbin/nft -f /etc/transmission-vpn.nft
+ExecStart=/usr/bin/touch /run/transmission-vpn/ready
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

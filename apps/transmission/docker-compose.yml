@@ -16,13 +16,21 @@ services:
         image: linuxserver/transmission:4.1.5
         labels:
             icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Transmission/icon.png
-        network_mode: bridge
+        dns:
+            - 10.64.0.1
         ports:
             - "9091:9091"
             - "51413:51413/tcp"
             - "51413:51413/udp"
         restart: unless-stopped
         volumes:
+            # Created in /run only after the host firewall loads.
+            - type: bind
+              source: /run/transmission-vpn/ready
+              target: /run-vpn-ready
+              read_only: true
+              bind:
+                  create_host_path: false
             - /DATA/AppData/transmission/config:/config
             - /DATA/Torrents/downloads:/data/downloads
             - /DATA/Torrents/downloads/general:/data/general
@@ -30,4 +38,5 @@ services:
             - /DATA/Torrents/downloads/watch:/watch
 networks:
     default:
-        name: transmission_default
+        external: true
+        name: transmission_vpn

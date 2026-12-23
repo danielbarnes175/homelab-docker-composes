@@ -1,0 +1,16 @@
+# Replace only this table, atomically, including on repeated installs.
+add table inet transmission_vpn
+delete table inet transmission_vpn
+table inet transmission_vpn {
+    chain forward {
+        type filter hook forward priority -10; policy accept;
+        iifname "br-transmission" oifname "us-chi-wg-301" accept
+        iifname "br-transmission" ct direction reply tcp sport 9091 accept
+        iifname "br-transmission" counter drop
+    }
+    chain input {
+        type filter hook input priority -10; policy accept;
+        iifname "br-transmission" ct direction reply tcp sport 9091 accept
+        iifname "br-transmission" counter drop
+    }
+}
