@@ -1,0 +1,117 @@
+- name: LAN
+  slug: lan
+  columns:
+    - $include: calendar-feed.yml
+    - size: full
+      widgets:
+        - type: bookmarks
+          groups:
+            - $include: quick-links.yml
+            - title: Media
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: Jellyfin
+                  url: http://${LAN_IP}:8097/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png
+                - title: Jellyseerr
+                  url: http://${LAN_IP}:5055/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyseerr.png
+                - title: Radarr
+                  url: http://${LAN_IP}:7878/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/radarr.png
+                - title: Sonarr
+                  url: http://${LAN_IP}:8989/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/sonarr.png
+                - title: Bazarr
+                  url: http://${LAN_IP}:6767/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bazarr.png
+                - title: Prowlarr
+                  url: http://${LAN_IP}:9696/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png
+                - title: Transmission
+                  url: http://${LAN_IP}:9091/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/transmission.png
+
+            - title: Photos
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: Immich
+                  url: http://${LAN_IP}:2283/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/immich.png
+                - title: Immich Public Proxy
+                  url: http://${LAN_IP}:3000/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/immich-public-proxy.png
+                - title: Mazanoke · stopped
+                  url: http://${LAN_IP}:3474/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mazanoke.png
+
+            - title: Admin
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: OPNsense
+                  url: https://192.168.1.1/ui/core/dashboard
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opnsense.png
+                - title: Portainer
+                  url: https://${LAN_IP}:9443/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/portainer.png
+                - title: Nginx Proxy Manager
+                  url: http://${LAN_IP}:81/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/nginx-proxy-manager.png
+                - title: Uptime Kuma
+                  url: http://${LAN_IP}:3456/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/uptime-kuma.png
+                - title: Authentik
+                  url: https://${LAN_IP}:9999/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/authentik.png
+                - title: Backrest
+                  url: http://${LAN_IP}:9898/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/restic.png
+                - title: AdGuard Home
+                  url: http://192.168.1.1:3000
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/adguard-home.png
+                - title: Beszel
+                  url: http://${LAN_IP}:8090/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/beszel.png
+                - title: Grafana
+                  url: http://${LAN_IP}:3003/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grafana.png
+                - title: Scrutiny
+                  url: http://${LAN_IP}:38080/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/scrutiny.png
+                - title: Homelab Monitor
+                  url: http://${LAN_IP}:8787/
+                  icon: di:docker
+
+            - title: Web Server
+              color: 10 70 50
+              hide-arrow: true
+              links:
+                - title: bballdaniel3.com
+                  url: http://${LAN_IP}:1234/
+                  icon: http://${LAN_IP}:1234/favicon.ico
+                - title: BookStack · may need domain
+                  url: http://${LAN_IP}:8139/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bookstack.png
+                - title: Calibre Web Automated
+                  url: http://${LAN_IP}:8083/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/calibre-web.png
+                - title: Gitea
+                  url: http://${LAN_IP}:3002/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gitea.png
+                - title: Paperless · IP rejected
+                  url: http://${LAN_IP}:3829/
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/paperless.png
+                - title: FreshRSS
+                  url: http://${LAN_IP}:8749/
+                  icon: di:freshrss
+                - title: Excalidraw
+                  url: http://${LAN_IP}:5000/
+                  icon: di:excalidraw
+                - title: Mealie
+                  url: http://${LAN_IP}:9925/
+                  icon: di:mealie
+
+    - $include: server-widgets.yml

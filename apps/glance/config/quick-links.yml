@@ -1,0 +1,25 @@
+- title: Quick Links
+  color: 10 70 50
+  hide-arrow: true
+  links:
+    - title: Github
+      url: https://github.com/
+      icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/github-light.png
+    - title: Cloudflare
+      url: https://dash.cloudflare.com/
+      icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cloudflare.png
+    - title: Bitwarden
+      url: https://vault.bitwarden.com/
+      icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bitwarden.png
+    - title: Tailscale
+      url: https://login.tailscale.com/admin/machines/
+      icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/tailscale.png
+    - title: OnHockey
+      url: https://onhockey.tv/
+      icon: https://www.onhockey.tv/favicon.ico
+    - title: ESPN
+      url: https://www.espn.com/watch/catalog/1a5f0227-a13e-396c-8cea-8961bc288666/nhl
+      icon: https://espn.com/favicon.ico
+    - title: Anime
+      url: https://www.miruro.tv/
+      icon: https://www.miruro.tv/favicon.ico

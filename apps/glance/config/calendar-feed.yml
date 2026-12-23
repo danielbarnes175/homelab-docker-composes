@@ -1,0 +1,10 @@
+- size: small
+  widgets:
+    - type: calendar
+      first-day-of-week: sunday
+
+    - type: rss
+      limit: 20
+      collapse-after: 3
+      feeds:
+        - url: http://192.168.20.16:8749/api/query.php?user=tassadar&t=${FRESHRSS_TOKEN}&f=rss
