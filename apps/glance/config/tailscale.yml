@@ -29,6 +29,9 @@
                 - title: Prowlarr
                   url: http://${TAILSCALE_IP}:9696/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png
+                - title: Recyclarr
+                  url: "https://${TAILSCALE_IP}:9443/#!/${PORTAINER_ENDPOINT_ID}/docker/containers/recyclarr/logs"
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/recyclarr.png
                 - title: Transmission
                   url: http://${TAILSCALE_IP}:9091/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/transmission.png

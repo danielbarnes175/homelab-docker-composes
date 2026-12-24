@@ -30,6 +30,9 @@
                 - title: Prowlarr
                   url: https://prowlarr.lan.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prowlarr.png
+                - title: Recyclarr
+                  url: "https://portainer.lan.bballdaniel3.com/#!/${PORTAINER_ENDPOINT_ID}/docker/containers/recyclarr/logs"
+                  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/recyclarr.png
                 - title: Transmission
                   url: https://transmission.lan.bballdaniel3.com/
                   icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/transmission.png

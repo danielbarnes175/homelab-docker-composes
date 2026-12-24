@@ -1,0 +1,52 @@
+sonarr:
+  series:
+    base_url: http://127.0.0.1:8989
+    api_key: !env_var SONARR_API_KEY
+    quality_profiles:
+      - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+      - trash_id: d1498e7d189fbe6c7110ceaabb7473e6 # WEB-2160p
+      - trash_id: 20e0fc959f1f1704bed501f23bdae76f
+        name: Anime-1080p
+        upgrade:
+          allowed: false
+        min_format_score: 0
+        qualities:
+          - name: Anime 1080p
+            qualities:
+              - Bluray-1080p
+              - WEBDL-1080p
+              - WEBRip-1080p
+    custom_formats:
+      - trash_ids:
+          - 54a8ce05f9c04679bcff8c42e5315171 # Japanese audio with explicit English subs
+        assign_scores_to:
+          - name: Anime-1080p
+            score: 1800
+      - trash_ids:
+          - 418f50b10f1907201b6cfdf881f467b7 # Anime Dual Audio
+        assign_scores_to:
+          - name: Anime-1080p
+            score: 4000
+      - trash_ids:
+          - 23297a736ca77c0fc8e70f8edd7ee56c # Upscaled
+        assign_scores_to:
+          - name: Anime-1080p
+            score: -10000
+
+radarr:
+  movies:
+    base_url: http://127.0.0.1:7878
+    api_key: !env_var RADARR_API_KEY
+    quality_profiles:
+      - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
+      - trash_id: 64fb5f9858489bdac2af690e27c8f42f # UHD Bluray + WEB
+        name: UHD Bluray + WEB
+      - trash_id: 64fb5f9858489bdac2af690e27c8f42f
+        name: 4K Preferred
+        upgrade:
+          allowed: false
+        qualities:
+          - name: Bluray-2160p
+          - name: WEBDL-2160p
+          - name: Bluray-1080p
+          - name: WEBDL-1080p
