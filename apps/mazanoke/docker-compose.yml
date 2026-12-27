@@ -1,6 +1,7 @@
 services:
   mazanoke:
     container_name: mazanoke
+    restart: unless-stopped
     image: ghcr.io/civilblur/mazanoke:v1.1.7
     ports:
       - "3474:80"

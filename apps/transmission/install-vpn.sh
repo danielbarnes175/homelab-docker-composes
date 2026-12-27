@@ -15,11 +15,19 @@ systemd-analyze verify "$PWD/transmission-vpn.service"
 nft -c -f transmission-vpn.nft
 network=transmission_vpn
 bridge=br-transmission
+subnet=10.253.0.0/24
+replace_network=false
 if docker network inspect "$network" >/dev/null 2>&1; then
     actual=$(docker network inspect -f '{{.Driver}} {{index .Options "com.docker.network.bridge.name"}}' "$network")
     [[ $actual == "bridge $bridge" ]] || fail "Unexpected network configuration."
     others=$(docker network inspect -f '{{range .Containers}}{{println .Name}}{{end}}' "$network" | grep -vx transmission || :)
     [[ -z $others ]] || fail "Other containers are using $network."
+    current=$(docker network inspect -f '{{range .IPAM.Config}}{{.Subnet}}{{end}}' "$network")
+    case "$current" in
+        "$subnet") ;;
+        192.168.0.0/20) replace_network=true ;;
+        *) fail "Unexpected subnet $current on $network." ;;
+    esac
 else
     ! ip link show "$bridge" >/dev/null 2>&1 || fail "$bridge already exists."
 fi
@@ -30,8 +38,12 @@ systemctl daemon-reload
 systemctl enable transmission-vpn.service
 systemctl restart transmission-vpn.service
 test -f /run/transmission-vpn/ready
+if $replace_network; then
+    "${compose[@]}" down --timeout 90
+    docker network rm "$network"
+fi
 docker network inspect "$network" >/dev/null 2>&1 ||
-    docker network create --driver bridge -o com.docker.network.bridge.name="$bridge" "$network"
+    docker network create --driver bridge --subnet "$subnet" -o com.docker.network.bridge.name="$bridge" "$network"
 
 # Test with a disposable client before replacing the running container.
 probe=(docker run --rm --network "$network" --dns 10.64.0.1 --entrypoint curl "$image")

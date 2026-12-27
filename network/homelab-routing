@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+# Mirror tailscaled's transport mark rule ahead of wg-quick's full tunnel.
+# Only locally generated Tailscale transport packets carry this mark.
+ensure_rule() {
+    local priority=$1 expected=$2 current
+    shift 2
+    current=$(ip -4 rule show pref "$priority")
+    if [[ -z $current ]]; then
+        ip -4 rule add pref "$priority" "$@"
+    elif [[ $current != "$priority:"$'\t'"$expected" ]]; then
+        echo "Routing priority $priority is already occupied: $current" >&2
+        return 1
+    fi
+}
+ensure_rule 51 'from all fwmark 0x80000/0xff0000 lookup main' fwmark 0x80000/0xff0000 lookup main
+ensure_rule 50 'from all to 100.64.0.0/10 lookup 52' to 100.64.0.0/10 lookup 52
+
+# wg-quick auto-assigns priorities just before the first existing rule.
+# On a restart this can put the tunnel ahead of every exception. Install
+# both replacements before removing either original, keeping the VPN up.
+if ip -4 route show table 51820 2>/dev/null | grep -q '^default dev us-chi-wg-301 '; then
+    rules=$(ip -4 rule show)
+    ensure_rule 1000 'from all lookup main suppress_prefixlength 0' lookup main suppress_prefixlength 0
+    ensure_rule 1001 'not from all fwmark 0xca6c lookup 51820' not fwmark 51820 lookup 51820
+    while read -r pref rule; do
+        pref=${pref%:}
+        if [[ $rule == 'not from all fwmark 0xca6c lookup 51820' && $pref != 1001 ]]; then
+            ip -4 rule del pref "$pref" not fwmark 51820 lookup 51820
+        fi
+    done <<< "$rules"
+    while read -r pref rule; do
+        pref=${pref%:}
+        # Only remove a suppress rule paired with the old tunnel priority.
+        if [[ $rule == 'from all lookup main suppress_prefixlength 0' && $pref != 1000 ]] &&
+           grep -Fxq "$((pref + 1)):"$'\t''not from all fwmark 0xca6c lookup 51820' <<< "$rules"; then
+            ip -4 rule del pref "$pref" lookup main suppress_prefixlength 0
+        fi
+    done <<< "$rules"
+fi

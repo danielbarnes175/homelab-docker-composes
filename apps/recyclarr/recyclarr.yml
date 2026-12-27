@@ -4,11 +4,14 @@ sonarr:
     api_key: !env_var SONARR_API_KEY
     quality_profiles:
       - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+        upgrade:
+          allowed: true
       - trash_id: d1498e7d189fbe6c7110ceaabb7473e6 # WEB-2160p
       - trash_id: 20e0fc959f1f1704bed501f23bdae76f
         name: Anime-1080p
         upgrade:
-          allowed: false
+          allowed: true
+          until_quality: Anime 1080p
         min_format_score: 0
         qualities:
           - name: Anime 1080p
@@ -44,7 +47,8 @@ radarr:
       - trash_id: 64fb5f9858489bdac2af690e27c8f42f
         name: 4K Preferred
         upgrade:
-          allowed: false
+          allowed: true
+          until_quality: Bluray-2160p
         qualities:
           - name: Bluray-2160p
           - name: WEBDL-2160p

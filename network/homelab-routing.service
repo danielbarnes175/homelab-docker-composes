@@ -1,0 +1,12 @@
+[Unit]
+Description=Order LAN, Tailscale and direct Docker routes before Mullvad
+After=network-online.target wg-quick@us-chi-wg-301.service
+Wants=network-online.target
+Before=docker.service tailscaled.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/homelab-routing
+
+[Install]
+WantedBy=multi-user.target
