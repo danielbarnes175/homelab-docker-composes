@@ -3,3 +3,9 @@ resource_providers:
     type: custom-formats
     path: /config/sonarr-formats
     service: sonarr
+
+server:
+  schedule:
+    cron: "0 4 * * *"
+  logging:
+    format: text
